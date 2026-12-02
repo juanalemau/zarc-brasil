@@ -1,0 +1,42 @@
+dimensao,codigo,nomes_na_fonte,linhas,tabuas
+ciclo,13,,306987,perene-olericola-sem-safra
+ciclo,19,,42578,perene-olericola-sem-safra
+ciclo,20,,3596805,2016-2017 2017-2018 2018-2019 2019-2020 2020-2021 2021-2022 2022-2023 2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+ciclo,21,,3046368,2016-2017 2017-2018 2018-2019 2019-2020 2020-2021 2021-2022 2022-2023 2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+ciclo,22,,2347662,2016-2017 2017-2018 2018-2019 2019-2020 2020-2021 2021-2022 2022-2023 2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+ciclo,24,,179223,2018-2019 2019-2020 2020-2021 2021-2022 2022-2023 2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+ciclo,25,,56381,perene-olericola-sem-safra
+ciclo,26,,36784,perene-olericola-sem-safra
+clima,,,3939915,2016-2017 2017-2018 2018-2019 2019-2020 2020-2021 2021-2022 2022-2023 2023-2024
+clima,0,Não se aplica,4977591,2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+clima,1,Alta disponibilidade de frio,1008,perene-olericola-sem-safra
+clima,2,Média disponibilidade de frio,5962,perene-olericola-sem-safra
+clima,3,Baixa disponibilidade de frio,4047,perene-olericola-sem-safra
+clima,4,Semiárido,31971,2024-2025 2025-2026 2026-2027
+clima,5,Ameno,252643,perene-olericola-sem-safra
+clima,6,Quente,165422,perene-olericola-sem-safra
+clima,7,Tropical,141884,perene-olericola-sem-safra
+clima,8,Subtropical Ameno,15270,perene-olericola-sem-safra
+clima,9,Subtropical Frio,7146,perene-olericola-sem-safra
+clima,11,Subtropical,69929,perene-olericola-sem-safra
+manejo,,,3939915,2016-2017 2017-2018 2018-2019 2019-2020 2020-2021 2021-2022 2022-2023 2023-2024
+manejo,1,Sequeiro,3952273,2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+manejo,2,Irrigado,1605040,2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+manejo,3,Irrigado com controle de geada,81192,perene-olericola-sem-safra
+manejo,4,Sequeiro semi-protegido,15480,perene-olericola-sem-safra
+manejo,5,Irrigado semi-protegido,18888,perene-olericola-sem-safra
+nm,,,7998530,2016-2017 2017-2018 2018-2019 2019-2020 2020-2021 2021-2022 2022-2023 2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+nm,0,,1498740,2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+nm,1,,26114,2025-2026 2026-2027
+nm,2,,29356,2025-2026 2026-2027
+nm,3,,30006,2025-2026 2026-2027
+nm,4,,30042,2025-2026 2026-2027
+solo,1,,2061145,2016-2017 2017-2018 2018-2019 2019-2020 2020-2021 2021-2022 2022-2023 2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+solo,2,,2147594,2016-2017 2017-2018 2018-2019 2019-2020 2020-2021 2021-2022 2022-2023 2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+solo,3,,2178456,2016-2017 2017-2018 2018-2019 2019-2020 2020-2021 2021-2022 2022-2023 2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+solo,11,,461798,2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+solo,12,,495998,2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+solo,13,,538538,2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+solo,14,,563488,2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+solo,15,,578860,2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra
+solo,16,,586911,2023-2024 2024-2025 2025-2026 2026-2027 perene-olericola-sem-safra

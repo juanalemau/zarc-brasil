@@ -1,0 +1,48 @@
+dimensao,codigo,rotulo,certeza,fonte,observacao
+solo,1,Tipo 1 (textura arenosa),oficial,IN MAPA 2/2008; Portaria SPA/MAPA 361/2022 comparada com a tábua 2022/23,Classificação antiga em 3 tipos; não converter em AD
+solo,2,Tipo 2 (textura média),oficial,IN MAPA 2/2008; Portaria SPA/MAPA 361/2022 comparada com a tábua 2022/23,Classificação antiga em 3 tipos; não converter em AD
+solo,3,Tipo 3 (textura argilosa),oficial,IN MAPA 2/2008; Portaria SPA/MAPA 361/2022 comparada com a tábua 2022/23,Classificação antiga em 3 tipos; não converter em AD
+solo,11,AD1,inferido,IN SPA/MAPA 1/2022 (classes); Portaria SPA/MAPA 3/2024 (6 classes); ordem 11→16 conferida nos dados,"AD1 = 0,34 a menos de 0,46 mm/cm (menos água)"
+solo,12,AD2,inferido,IN SPA/MAPA 1/2022 (classes); Portaria SPA/MAPA 3/2024 (6 classes); ordem 11→16 conferida nos dados,"0,46 a menos de 0,61 mm/cm"
+solo,13,AD3,inferido,IN SPA/MAPA 1/2022 (classes); Portaria SPA/MAPA 3/2024 (6 classes); ordem 11→16 conferida nos dados,"0,61 a menos de 0,80 mm/cm"
+solo,14,AD4,inferido,IN SPA/MAPA 1/2022 (classes); Portaria SPA/MAPA 3/2024 (6 classes); ordem 11→16 conferida nos dados,"0,80 a menos de 1,06 mm/cm"
+solo,15,AD5,inferido,IN SPA/MAPA 1/2022 (classes); Portaria SPA/MAPA 3/2024 (6 classes); ordem 11→16 conferida nos dados,"1,06 a menos de 1,40 mm/cm"
+solo,16,AD6,inferido,IN SPA/MAPA 1/2022 (classes); Portaria SPA/MAPA 3/2024 (6 classes); ordem 11→16 conferida nos dados,"1,40 mm/cm ou mais (mais água)"
+ciclo,13,Perene,inferido,Dicionário de dados da tábua 2026 (trecho em buscador) + culturas em que aparece,Nem toda perene usa 13 (ex.: café canéfora usa 20)
+ciclo,19,Semiperene,inferido,Dicionário de dados da tábua 2026 (trecho em buscador) + culturas em que aparece,Só cana-de-açúcar
+ciclo,20,Grupo I,oficial,Portaria SPA/MAPA 361/2022 (cevada sequeiro SP) comparada célula a célula com a tábua 2022/23; Portaria SPA/MAPA 3/2024 (cebola),Também usado como grupo único em várias culturas
+ciclo,21,Grupo II,oficial,Portaria SPA/MAPA 361/2022 (cevada sequeiro SP) comparada célula a célula com a tábua 2022/23; Portaria SPA/MAPA 3/2024 (cebola),
+ciclo,22,Grupo III,oficial,Portaria SPA/MAPA 361/2022 (cevada sequeiro SP) comparada célula a célula com a tábua 2022/23; Portaria SPA/MAPA 3/2024 (cebola),
+ciclo,24,Grupo IV,inferido,"Portaria SPA/MAPA 66/2026 (arroz irrigado RS, 4 grupos); Portaria SPA/MAPA 3/2024 (cebola, 6 grupos); Embrapa Documentos 255 (citros)",O código 23 não é usado; a sequência pula de 22 para 24
+ciclo,25,Grupo V,inferido,"Portaria SPA/MAPA 3/2024 (cebola, 6 grupos); Embrapa Documentos 255 (laranja Grupo V)",Só no arquivo de perenes
+ciclo,26,Grupo VI,inferido,"Portaria SPA/MAPA 3/2024 (cebola, 6 grupos)",Só no arquivo de perenes (cebola)
+clima,,Sem informação,oficial,Dados da tábua,Coluna vazia nas safras 2016/17 a 2023/24; o clima pode estar embutido no nome da cultura
+clima,0,Não se aplica,oficial,Dados da tábua (Nome_Clima),
+clima,1,Alta disponibilidade de frio,oficial,Dados da tábua (Nome_Clima),Usado em frutíferas de clima temperado (ex.: maçã)
+clima,2,Média disponibilidade de frio,oficial,Dados da tábua (Nome_Clima),
+clima,3,Baixa disponibilidade de frio,oficial,Dados da tábua (Nome_Clima),
+clima,4,Semiárido,oficial,Dados da tábua (Nome_Clima),
+clima,5,Ameno,oficial,Dados da tábua (Nome_Clima),
+clima,6,Quente,oficial,Dados da tábua (Nome_Clima),
+clima,7,Tropical,oficial,Dados da tábua (Nome_Clima),
+clima,8,Subtropical Ameno,oficial,Dados da tábua (Nome_Clima),
+clima,9,Subtropical Frio,oficial,Dados da tábua (Nome_Clima),
+clima,11,Subtropical,oficial,Dados da tábua (Nome_Clima),Não há código 10 nos dados
+manejo,,Sem informação,oficial,Dados da tábua,Coluna vazia nas safras 2016/17 a 2023/24; o manejo pode estar embutido no nome da cultura (ex.: Trigo Irrigado)
+manejo,1,Sequeiro,oficial,Dados da tábua (Nome_Outros_Manejos),
+manejo,2,Irrigado,oficial,Dados da tábua (Nome_Outros_Manejos),
+manejo,3,Irrigado com controle de geada,oficial,Dados da tábua (Nome_Outros_Manejos),
+manejo,4,Sequeiro semi-protegido,oficial,Dados da tábua (Nome_Outros_Manejos),
+manejo,5,Irrigado semi-protegido,oficial,Dados da tábua (Nome_Outros_Manejos),
+nm,,Sem nível de manejo,oficial,Dados da tábua,Zoneamento tradicional (sem ZarcNM)
+nm,0,Sem nível de manejo,oficial,Dados da tábua,Zoneamento tradicional (sem ZarcNM)
+nm,1,NM1,oficial,"Portaria SPA/MAPA 205/2026, item 2",Nível de manejo do solo (ZarcNM); soja em MS/PR/RS/SC desde 2025/26
+nm,2,NM2,oficial,"Portaria SPA/MAPA 205/2026, item 2",Equivale ao ZARC tradicional
+nm,3,NM3,oficial,"Portaria SPA/MAPA 205/2026, item 2",
+nm,4,NM4,oficial,"Portaria SPA/MAPA 205/2026, item 2",Melhor nível de manejo
+risco,,Sem informação,oficial,Dados da tábua,Milho PR (48 células/ano de 2020/21 a 2025/26) e Milho 2ª Safra AC 2016/17; provável falha de exportação; tratar como não indicado
+risco,0,Semeadura não indicada,oficial,"Portaria SPA/MAPA 205/2026, item 1.6",
+risco,20,Risco de perda de até 20%,oficial,"Portaria SPA/MAPA 205/2026, item 1.6",
+risco,30,Risco de perda de até 30%,oficial,"Portaria SPA/MAPA 205/2026, item 1.6",
+risco,40,Risco de perda de até 40%,oficial,"Portaria SPA/MAPA 205/2026, item 1.6",
+risco,50,Acima de 40% (semeadura não indicada),inferido,"Portaria SPA/MAPA 361/2022 (cevada sequeiro SP) comparada célula a célula com a tábua 2022/23: os decêndios com 50 não constam da portaria, que só tem os níveis 20/30/40","Publicar o valor bruto; na elegibilidade, tratar como não indicado"

@@ -72,3 +72,6 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - name: ruff
         run: uvx ruff check pipeline && uvx ruff format --check pipeline
+      - name: testes
+        working-directory: pipeline
+        run: uv run --group dev pytest -q

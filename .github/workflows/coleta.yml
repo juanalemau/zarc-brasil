@@ -1,0 +1,39 @@
+name: coleta
+
+# Coleta manual da tábua de risco (issue #12). O agendamento e a persistência do
+# estado entre execuções entram com a publicação no Releases/R2 (issues #16 e #18).
+on:
+  workflow_dispatch:
+    inputs:
+      tabuas:
+        description: "Tábuas separadas por vírgula (vazio = todas)"
+        default: "2016-2017"
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: Coletar
+        working-directory: pipeline
+        env:
+          TABUAS: ${{ inputs.tabuas }}
+        run: |
+          args=(--estado "$RUNNER_TEMP/estado" --downloads "$RUNNER_TEMP/dl")
+          [ -n "$TABUAS" ] && args+=(--tabuas "$TABUAS")
+          uv run python -m zarc_pipeline.coleta "${args[@]}"
+      - name: Guardar estado e diário
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: estado-coleta
+          path: ${{ runner.temp }}/estado
+          if-no-files-found: ignore

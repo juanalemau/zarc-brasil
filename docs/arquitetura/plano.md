@@ -5,6 +5,26 @@
 > Limites de planos grátis consultados nas páginas oficiais em 2026-12-02. Eles mudam: reconfira antes de cada etapa que depender deles.
 > Convenção: **[a confirmar]** = não verifiquei numa fonte primária ou depende de teste.
 
+## 0. Decisões do Juan (2026-12-02) — valem sobre o resto deste documento
+
+1. **Stack aprovada** (Actions + DuckDB → R2 + Releases → Worker Hono, sem banco).
+2. **Endereço:** começa no `workers.dev` grátis. Domínio próprio fica para antes do lançamento público (cache na borda melhor).
+3. **Acesso para todo o público, sem prejudicar empresas atrás de VPN/NAT** (muitas pessoas saindo pelo mesmo IP). Substitui a seção 11.2:
+   - **Sem chave**: qualquer pessoa usa direto, com limite por IP **generoso** (300 req/min) — conta só abuso, não uso normal.
+   - **Chave grátis opcional já no MVP**: login com GitHub, sem guardar e-mail; a chave tem **cota própria, independente do IP** (ex.: 3.000 req/min). Empresas atrás de VPN usam a chave e não disputam o limite do IP com os colegas. Chave guardada só em hash (KV).
+   - **Volume alto**: arquivos Parquet/NDJSON no Releases e fatias estáticas cacheadas — não gastam cota.
+   - O teto real é o do plano grátis do Worker (100 mil req/dia somando todos); a observabilidade avisa quando passar de 70%.
+4. **Regras estaduais automáticas, com IA na transcrição.** Substitui a revisão humana obrigatória da seção 12:
+   - **IA 1 (transcreve)**: extrai do PDF/XML oficial para o YAML, com o **trecho literal** de cada data e lista de municípios.
+   - **IA 2 (revisa)**: outro modelo confere a transcrição contra o texto oficial, sem ver o raciocínio da IA 1.
+   - **Validações automáticas**: esquema; cada data e número de norma tem que **aparecer literalmente** no texto oficial (bloqueia invenção); municípios batem com o IBGE; ≥ 90 dias de vazio (soja) / ≥ 30 (feijão); sem sobreposição; confere contra a portaria federal.
+   - **Tudo passou → publica sozinho** (merge automático), marcado `confianca: ia_verificada`, com link da norma e item no feed.
+   - **Qualquer falha ou divergência → abre PR** para o Juan revisar; não publica até aprovar.
+   - Modelo sugerido: Gemini no plano grátis (já funciona no pipeline do blog; modelo local Qwen foi reprovado por inventar fatos). Chave só como segredo do Actions.
+   - Correções posteriores aparecem no feed como `tipo=correcao`.
+
+---
+
 ## 1. Resumo em 10 linhas
 
 1. **Ninguém precisa de servidor ligado.** O trabalho pesado (baixar e processar os 2 GB de CSV) roda **no GitHub Actions**, de graça, uma vez por semana. O resultado são arquivos prontos.
@@ -571,10 +591,10 @@ Cada etapa vira uma issue. Ordem pensada para ter algo útil cedo (dados para ba
 | 11 | `feat(api): consulta da tábua de risco com janelas` | `GET /v1/zarc` com todos os filtros; janelas calculadas; bloco `fonte` e `aviso`; < 50 ms medidos no Worker |
 | 12 | `feat(api): checagem de data de plantio` | `GET /v1/zarc/checagem` com `dentro/fora/sem_dado/depende`; casos de teste validados pelo `especialista-agro` (incluindo virada de ano e NM) |
 | 13 | `feat(api): versões, diferenças e feed de novidades` | `/v1/versoes`, `/diferencas` paginado, `/v1/novidades` e `.atom` válido em leitor de RSS |
-| 14 | `feat(regras): esquema, validações e fluxo de revisão por Pull Request` | JSON Schema; CI valida ≥90 dias (soja), ≥30 (feijão), sem sobreposição, IBGE, divergência com federal; template de PR com checklist; publicação após merge |
+| 14 | `feat(regras): transcrição automática com IA, validações e publicação` | JSON Schema; IA 1 transcreve com trecho literal, IA 2 revisa; validações (literal no texto oficial, ≥90/≥30 dias, sem sobreposição, IBGE, federal); tudo ok → merge automático; falha → PR para o Juan (ver seção 0) |
 | 15 | `feat(regras): vazio e calendário da soja 2026/27 (22 UFs) e vazio federal do feijão` | Portaria SDA 1.579/2026 e 1.107/2024 em YAML, municípios das regiões convertidos para IBGE e revisados; `GET /v1/regras` e `/v1/municipios/{ibge}/regras?data=` no ar |
 | 16 | `feat(mcp): servidor MCP remoto com as ferramentas do ZARC e das regras` | `/mcp` funciona no Claude Desktop e no MCP Inspector; 7 ferramentas; respostas com portaria e aviso |
-| 17 | `feat(api): limite de uso, cache, segurança e observabilidade` | Rate limit por IP com 429 + `Retry-After`; cabeçalhos de cache/ETag; métricas no Analytics Engine sem IP; vigia de disponibilidade; keepalive contra os 60 dias |
+| 17 | `feat(api): limite de uso, chave grátis opcional, cache, segurança e observabilidade` | Limite por IP 300/min + chave grátis opcional (login GitHub, cota própria, hash em KV) com 429 + `Retry-After`; alerta a 70% do teto diário; cabeçalhos de cache/ETag; métricas no Analytics Engine sem IP; vigia de disponibilidade; keepalive contra os 60 dias |
 | 18 | `docs: guia de uso com exemplos em curl, JavaScript e Python` | Página de início rápido, downloads, MCP, aviso legal, privacidade e atribuição; exemplos testados no CI; checklist de lançamento (gitleaks, domínio) |
 
 **Depois do MVP (não entra agora):** monitor do DOU via INLABS; regras estaduais complementares (GO, MT, RO, MA, SC); algodão; demais culturas na API (é só configuração, os dados já estão no Parquet); chave grátis opcional; camada "ZARC para validação"; cultivares (SISZARC).

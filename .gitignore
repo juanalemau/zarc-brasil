@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.venv/
+__pycache__/
+dados-brutos/
+*.local.*
+graphify-out/cache/
+.claude/settings.local.json
+.claude/skills/ecc
+.claude/skills/find-skills
+.claude/rules/ecc

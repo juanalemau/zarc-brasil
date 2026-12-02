@@ -6,7 +6,7 @@ node_modules/
 __pycache__/
 dados-brutos/
 *.local.*
-graphify-out/cache/
+graphify-out/
 .claude/settings.local.json
 .claude/skills/ecc
 .claude/skills/find-skills

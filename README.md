@@ -24,4 +24,4 @@ Os dados pertencem às fontes oficiais e são citados em cada resposta. Este pro
 
 ## Licença
 
-Código: [MIT](LICENSE). Dados: licença das fontes originais (MAPA: CC-BY).
+Código: [MIT](LICENSE). Dados derivados: [CC BY 4.0](LICENSE-DADOS.md), com atribuição às fontes oficiais. Créditos: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

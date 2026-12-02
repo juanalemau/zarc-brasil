@@ -1,0 +1,14 @@
+[project]
+name = "zarc-brasil-pipeline"
+version = "0.1.0"
+description = "Coleta e normalização da tábua de risco do ZARC"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = []
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]

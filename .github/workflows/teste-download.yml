@@ -1,0 +1,34 @@
+name: teste-download
+
+# Issue #11: o portal do MAPA aceita downloads vindos do GitHub Actions?
+on:
+  workflow_dispatch:
+    inputs:
+      safras:
+        description: "Safras separadas por vírgula"
+        default: "2016/2017,2025/2026"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testar download
+        env:
+          SAFRAS: ${{ inputs.safras }}
+        run: python pipeline/teste_download.py "$SAFRAS" resultado-download.json
+      - name: Guardar resultado
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultado-download
+          path: resultado-download.json
+          if-no-files-found: ignore

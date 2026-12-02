@@ -22,10 +22,7 @@ PACOTE = (
 )
 UAS = {
     "identificavel": "zarc-brasil/0.1 (+https://github.com/juanalemau/zarc-brasil)",
-    "navegador": (
-        "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-        "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"
-    ),
+    "navegador": ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"),
 }
 TIMEOUT = 600
 BLOCO = 1024 * 1024
@@ -89,7 +86,10 @@ def main() -> int:
     safras = [s.strip() for s in (sys.argv[1] if len(sys.argv) > 1 else "2016/2017,2025/2026").split(",")]
     saida = sys.argv[2] if len(sys.argv) > 2 else "resultado-download.json"
 
-    resultado = {"executado_em": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "ambiente": os.environ.get("RUNNER_NAME", "local")}
+    resultado = {
+        "executado_em": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "ambiente": os.environ.get("RUNNER_NAME", "local"),
+    }
     try:
         lista = recursos(UAS["identificavel"])
         resultado["ckan"] = {"ok": True, "recursos": len(lista)}
@@ -112,11 +112,19 @@ def main() -> int:
     with open(saida, "w", encoding="utf-8") as f:
         json.dump(resultado, f, ensure_ascii=False, indent=2)
 
-    linhas = ["## Teste de download da tábua ZARC", "", f"CKAN: {'✅' if resultado['ckan']['ok'] else '❌'}", "",
-              "| Safra | OK | MB | Segundos | MB/s | User-Agent | Colunas |", "|---|---|---|---|---|---|---|"]
+    linhas = [
+        "## Teste de download da tábua ZARC",
+        "",
+        f"CKAN: {'✅' if resultado['ckan']['ok'] else '❌'}",
+        "",
+        "| Safra | OK | MB | Segundos | MB/s | User-Agent | Colunas |",
+        "|---|---|---|---|---|---|---|",
+    ]
     for safra, r in resultado["safras"].items():
-        linhas.append(f"| {safra} | {'✅' if r.get('ok') else '❌'} | {r.get('mb', '-')} | {r.get('segundos', '-')} | "
-                      f"{r.get('mb_por_s', '-')} | {r.get('user_agent', '-')} | {r.get('colunas', '-')} |")
+        linhas.append(
+            f"| {safra} | {'✅' if r.get('ok') else '❌'} | {r.get('mb', '-')} | {r.get('segundos', '-')} | "
+            f"{r.get('mb_por_s', '-')} | {r.get('user_agent', '-')} | {r.get('colunas', '-')} |"
+        )
     resumo = "\n".join(linhas)
     print(resumo)
     if destino := os.environ.get("GITHUB_STEP_SUMMARY"):

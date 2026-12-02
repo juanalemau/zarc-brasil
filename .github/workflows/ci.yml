@@ -1,0 +1,74 @@
+# Verificações de cada PR: Conventional Commits (https://www.conventionalcommits.org/pt-br/v1.0.0/),
+# segredos (gitleaks) e qualidade do código Python.
+name: ci
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  convencoes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Nome da branch
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          if [[ ! "$BRANCH" =~ ^(feat|fix|chore|docs|refactor|test|ci|perf|build|style)/[0-9]+-[a-z0-9-]+$ && ! "$BRANCH" =~ ^dependabot/ && ! "$BRANCH" =~ ^release-please-- && ! "$BRANCH" =~ ^regras/ ]]; then
+            echo "::error::A branch '$BRANCH' não segue o formato <tipo>/<nº-issue>-<descricao> (ex.: feat/20-consulta-zarc)"
+            exit 1
+          fi
+      - name: Título do PR
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [[ ! "$TITLE" =~ ^(feat|fix|chore|docs|refactor|test|ci|perf|build|style|revert)(\([a-z0-9-]+\))?!?:\ .+ ]]; then
+            echo "::error::O título '$TITLE' não segue Conventional Commits (ex.: feat(api): consulta da tábua de risco)"
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Mensagens de commit
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          re='^(feat|fix|chore|docs|refactor|test|ci|perf|build|style|revert)(\([a-z0-9-]+\))?!?: .+'
+          bad=0
+          while IFS= read -r msg; do
+            [[ "$msg" =~ ^Merge\  ]] && continue
+            if [[ ! "$msg" =~ $re ]]; then echo "::error::Commit fora de Conventional Commits: $msg"; bad=1; fi
+          done < <(git log --format=%s "$BASE..$HEAD")
+          exit $bad
+
+  segredos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: gitleaks
+        env:
+          VERSAO: "8.30.1"
+        run: |
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v${VERSAO}/gitleaks_${VERSAO}_linux_x64.tar.gz" | tar -xz gitleaks
+          ./gitleaks git --redact --no-banner .
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+      - name: ruff
+        run: uvx ruff check pipeline && uvx ruff format --check pipeline

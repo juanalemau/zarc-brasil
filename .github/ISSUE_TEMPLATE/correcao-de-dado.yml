@@ -1,0 +1,23 @@
+name: Correção de dado
+description: Algum dado da API está diferente da norma oficial?
+title: "fix(dados): "
+labels: ["agro"]
+body:
+  - type: input
+    id: endpoint
+    attributes:
+      label: Consulta feita (URL ou ferramenta MCP)
+    validations:
+      required: true
+  - type: textarea
+    id: diferenca
+    attributes:
+      label: O que está errado e o que deveria ser
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Link da norma oficial que mostra o valor certo
+    validations:
+      required: true

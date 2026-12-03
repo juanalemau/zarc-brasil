@@ -4,9 +4,14 @@ version = "0.1.0"
 description = "Coleta e normalização da tábua de risco do ZARC"
 requires-python = ">=3.12"
 license = "MIT"
-dependencies = []
+dependencies = [
+    "duckdb>=2.0.1",
+]
 
 [dependency-groups]
+conferencia = [
+    "agrobr==2.0.1",
+]
 dev = ["pytest>=8"]
 
 [tool.pytest.ini_options]

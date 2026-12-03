@@ -8,8 +8,8 @@ on:
   workflow_dispatch:
     inputs:
       tabuas:
-        description: "Tábuas separadas por vírgula (vazio = todas)"
-        default: "2016-2017"
+        description: "Tábuas separadas por vírgula, ou 'todas'"
+        default: "todas"
         required: false
       publicar:
         description: "Criar o Release de dados (desligado = só gera os arquivos como artefato)"
@@ -36,7 +36,8 @@ jobs:
           TABUAS: ${{ inputs.tabuas }}
         run: |
           args=(--estado "$RUNNER_TEMP/estado" --downloads "$RUNNER_TEMP/dl")
-          [ -n "$TABUAS" ] && args+=(--tabuas "$TABUAS")
+          # o GitHub troca o campo vazio pelo padrão; por isso "todas" (ou vazio) = todas
+          if [ -n "$TABUAS" ] && [ "$TABUAS" != "todas" ]; then args+=(--tabuas "$TABUAS"); fi
           uv run python -m zarc_pipeline.coleta "${args[@]}"
       - name: Normalizar para Parquet
         working-directory: pipeline

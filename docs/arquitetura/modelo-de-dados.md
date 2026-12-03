@@ -167,11 +167,15 @@ Guardar uma cópia completa por versão é simples e barato (cerca de 12 MB por 
 
 | Campo | Observação |
 |---|---|
-| todos os campos de `zarc_risco` exceto `versao_id` e `linha_origem` | |
+| todos os campos de `zarc_risco` exceto `versao_id` e `duplicata` (só fazem sentido dentro de uma versão) | |
+| `linha_hash` | 64 bits do md5 do conteúdo completo da linha (inteiro); identidade da linha junto com `ocorrencia` |
+| `ocorrencia` | 1, 2… para linhas idênticas repetidas na fonte |
 | `valido_desde_versao` | primeira versão em que a linha apareceu com esses valores |
 | `valido_ate_versao` | última versão em que ela estava assim (nulo = ainda vale) |
 
 Uma linha só ganha registro novo quando **algo muda** (riscos, portaria ou atributos). Isso é o que os engenheiros de dados chamam de "SCD tipo 2".
+
+Implementado em `pipeline/zarc_pipeline/diferencas.py`. Um arquivo **por tábua** (`zarc-historico-{tabua}.parquet`), publicado no Release junto com a versão nova da tábua (um arquivo único teria de ser reenviado inteiro a cada mudança de qualquer tábua). "Como estava na versão V": `valido_desde_versao <= V and (valido_ate_versao is null or valido_ate_versao >= V)` — os `versao_id` ordenam pela data. Tamanho medido: 55 MB para a tábua de perenes (2,5 milhões de linhas).
 
 ---
 
@@ -186,14 +190,16 @@ Uma linha só ganha registro novo quando **algo muda** (riscos, portaria ou atri
 | `chave` | texto | |
 | `tipo_mudanca` | enum | `nova` \| `removida` \| `alterada` |
 | `cultura_id`, `uf`, `geocodigo`, `cod_ciclo`, `cod_solo`, `cod_manejo`, `cod_nm`, `cod_clima` | | para filtrar sem juntar tabelas |
-| `riscos_antes` / `riscos_depois` | texto(36) | nulo conforme o tipo |
-| `decendios_mudados` | lista de `{n, antes, depois}` | só em `alterada` |
+| `riscos_antes` / `riscos_depois` | texto(36) | nulo conforme o tipo; chave repetida na fonte com riscos diferentes: os textos separados por ` \| ` |
+| `decendios_mudados` | lista de `{n, antes, depois}` | só em `alterada` e quando cada lado tem uma linha só |
 | `portaria_antes` / `portaria_depois` | texto | troca de portaria = provável retificação ou nova portaria |
-| `campos_mudados` | lista de texto | ex.: `["portaria_id"]` |
+| `campos_mudados` | lista de texto | ex.: `["riscos"]`, `["portaria_original"]`, `["linhas_repetidas"]` (a chave passou a ter mais ou menos linhas) |
+
+Arquivo `zarc-diferencas-{versao_id com @ trocado por _}.parquet` no Release da versão nova. Chaves repetidas na fonte são comparadas como conjunto (o conteúdo da chave é a lista ordenada das suas linhas).
 
 ### 4.2 `diff_resumo`
 
-Agregado por `versao_id × cultura_id × uf × portaria_depois`: contagem de novas, removidas e alteradas. É o que alimenta o feed e o `/diferencas` sem precisar ler milhares de linhas.
+Agregado por `versao_id × cultura_id × uf × portaria_depois` (ou `portaria_antes`, nas removidas): contagem de novas, removidas e alteradas. Fica em `versoes.json`, em `resumo_diff.por_cultura_uf_portaria` de cada versão. É o que alimenta o feed e o `/diferencas` sem precisar ler milhares de linhas.
 
 ### 4.3 `novidade` — feed
 

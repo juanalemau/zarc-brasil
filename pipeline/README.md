@@ -3,6 +3,22 @@
 Python: coleta da tábua do ZARC no portal do MAPA, normalização (DuckDB/Parquet), diferenças entre versões e publicação.
 
 - `zarc_pipeline/coleta.py` — descobre as tábuas no CKAN pelo nome, baixa com novas tentativas, confere o tamanho pelo ETag, calcula o sha256 e registra estado + diário (issue #12). Uso: `uv run python -m zarc_pipeline.coleta --estado DIR --downloads DIR [--tabuas 2025-2026]`.
-- Testes: `uv run --group dev pytest` (servidor local que imita o portal; não acessa a internet).
+- `zarc_pipeline/normalizar.py` — transforma cada tábua em `zarc-{tabua}.parquet` (formato de `docs/arquitetura/modelo-de-dados.md` §3.1) e grava `relatorio-{tabua}.json` (issue #15). **Bloqueia** (sai com erro e não grava o Parquet) se aparecer cabeçalho diferente, valor de decêndio fora de {vazio, 0, 20, 30, 40, 50}, código sem rótulo em `dados/curados/codigos.csv`, geocódigo fora do IBGE, soja/milho sem `cultura_id` ou arquivo diferente do que a coleta registrou. Uso: `uv run python -m zarc_pipeline.normalizar --tabuas DIR --estado DIR --saida DIR`. As 12 tábuas (9,6 milhões de linhas) levam cerca de 1 minuto e viram 118 MB.
+- `zarc_pipeline/dicionarios.py` — gera os dicionários de `dados/curados/` (ver o README de lá).
+- Testes: `uv run --group dev pytest` (servidor local que imita o portal e CSVs pequenos montados no teste; não acessa a internet).
+- Teste cruzado com a [agrobr](https://github.com/bruno-portfolio/agrobr) (MIT), fora do CI porque precisa das tábuas baixadas: `ZARC_TABUAS=DIR ZARC_PARQUET=DIR uv run --group dev --group conferencia pytest tests/test_conferencia_agrobr.py`. Sete amostras (soja com NM, milho, trigo com nome antigo, perenes, chaves repetidas) batem 100%.
 
-Dados baixados nunca vão para o Git; localmente ficam em `~/.local/share/zarc-brasil`.
+### Chaves repetidas na fonte
+
+A chave natural (safra, código da cultura, município, ciclo, solo, manejo, clima, NM, produtividade) se repete em algumas tábuas. Nada é descartado; a coluna `duplicata` diz o tipo:
+
+| `duplicata` | O que é | Onde aparece (coleta de 2026-12-02) |
+|---|---|---|
+| nulo | chave única | quase tudo; 2021/22 em diante sem nenhuma repetição |
+| `identica` | a mesma linha repetida | Feijão Caupi 2016–2019, perenes |
+| `portarias_diferentes` | mesmos riscos publicados por duas portarias | 2018/19 a 2020/21 (milho, algodão, soja), Mamão |
+| `riscos_diferentes` | a fonte diz coisas diferentes para a mesma combinação | 7 chaves: Milho 2ª Safra (MS, 2017/18) e Mamão (BA, Portaria 251/2011, janelas partidas em duas linhas) |
+
+A API (#20) precisa decidir como mostrar `riscos_diferentes`; o pipeline só marca.
+
+Dados baixados e Parquets nunca vão para o Git; localmente ficam em `~/.local/share/zarc-brasil` (use `UV_PROJECT_ENVIRONMENT=~/.local/share/zarc-brasil/venv` para o ambiente não cair no disco NTFS).

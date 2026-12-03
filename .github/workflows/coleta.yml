@@ -1,7 +1,8 @@
 name: coleta
 
-# Coleta manual da tábua de risco (issue #12). O agendamento e a persistência do
-# estado entre execuções entram com a publicação no Releases/R2 (issues #16 e #18).
+# Coleta manual da tábua de risco (issue #12) e normalização para Parquet (issue #15).
+# O agendamento e a persistência do estado entre execuções entram com a publicação
+# no Releases/R2 (issues #16 e #18).
 on:
   workflow_dispatch:
     inputs:
@@ -30,6 +31,19 @@ jobs:
           args=(--estado "$RUNNER_TEMP/estado" --downloads "$RUNNER_TEMP/dl")
           [ -n "$TABUAS" ] && args+=(--tabuas "$TABUAS")
           uv run python -m zarc_pipeline.coleta "${args[@]}"
+      - name: Normalizar para Parquet
+        working-directory: pipeline
+        run: |
+          uv run python -m zarc_pipeline.normalizar --tabuas "$RUNNER_TEMP/dl" \
+            --estado "$RUNNER_TEMP/estado" --saida "$RUNNER_TEMP/parquet"
+      - name: Guardar Parquet e relatórios de qualidade
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: parquet
+          path: ${{ runner.temp }}/parquet
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Guardar estado e diário
         if: always()
         uses: actions/upload-artifact@v7

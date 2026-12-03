@@ -86,39 +86,44 @@ Nasce **só quando o sha256 muda**. É a unidade do histórico (uma safra tem mu
 
 ### 3.1 `zarc_risco` — uma linha da tábua, normalizada
 
-Um arquivo Parquet por versão (`zarc-{tabua}-{versao}.parquet`).
+Um arquivo Parquet por tábua (`zarc-{tabua}.parquet`, gerado por `pipeline/zarc_pipeline/normalizar.py`; o nome com a versão entra na publicação, #16). Metadados do arquivo: `versao_id`, `sha256_fonte`, `tabua`, `licenca`, `recurso_nome`, `ckan_last_modified`.
 
 | Campo | Tipo | Exemplo | Origem / observação |
 |---|---|---|---|
 | `versao_id` | texto (FK) | `2025-2026@2026-11-27.9c0d…` | |
 | `chave` | texto (16 hex) | `e3b0c44298fc1c14` | Hash (xxhash64 ou sha256 truncado) da **chave natural** abaixo; liga a mesma linha entre versões |
-| `safra` | texto | `2025-2026` \| `PERENE` \| `OLERICOLA` \| `SEM_SAFRA` | De `SafraIni`/`SafraFin` |
+| `safra` | texto | `2025-2026` \| `perene` \| `olericola` \| `sem-safra` | De `SafraIni`/`SafraFin` (mesmos valores de `cultura_safra.csv`) |
 | `cod_cultura` | texto (14) | `12016720000011` | Original; **texto**, não número (zeros à esquerda) |
 | `nome_cultura_original` | texto | `Soja` | Original |
 | `cultura_id` | texto (FK) | `soja` | Pela tabela curada `cultura_safra` |
 | `geocodigo` | inteiro | `4113700` | Original |
 | `uf` | texto(2) | `PR` | |
 | `municipio_original` | texto | `Anhangüera` | Grafia como veio; o nome oficial vem de `municipio` |
-| `cod_munic_bacen` | texto | `002242` | `Cod_Munic`; **[validar agro]** se é mesmo Bacen |
+| `cod_munic_sicor` | texto | `002242` | `Cod_Munic`, código de município do SICOR/Bacen |
 | `cod_meso` / `cod_micro` | texto | `01` / `004` | Divisão antiga do IBGE |
 | `cod_ciclo` | inteiro | `21` | Original |
 | `cod_solo` | inteiro | `13` | **Original, sempre guardado** |
 | `solo_sistema` | enum | `TIPO` \| `AD` | Derivado: 1–3 → `TIPO`; 11–16 → `AD` |
 | `solo_classe` | inteiro | `3` | Derivado: `cod_solo` (TIPO) ou `cod_solo − 10` (AD). **Nunca converter TIPO ↔ AD** |
 | `cod_clima` | inteiro, nulo | `0` | `0` = "não se aplica" (é valor real, não nulo) |
-| `nome_clima` | texto, nulo | `Semiárido` | Vazio nas safras 2016–2021 |
-| `cod_manejo` | inteiro, nulo | `1` | `Cod_Outros_Manejos`: 1 sequeiro, 2 irrigado |
-| `manejo_efetivo` | enum, nulo | `sequeiro` | Igual a `cod_manejo` ou, nas safras antigas, **tirado do nome da cultura** pela tabela curada (`Trigo Irrigado` → irrigado). Campo `manejo_origem` = `coluna` \| `nome_cultura` |
-| `cod_nm` | inteiro, nulo | `2` | Nível de Manejo; vazio/0 → nulo **[validar agro: 0 = sem NM?]** |
+| `nome_clima` | texto, nulo | `Semiárido` | Vazio nas safras 2016/17–2023/24 |
+| `clima_implicito` | texto, nulo | `semiarido` | Clima que só estava no nome da cultura (`Mamona Semi-árido Sequeiro`), pela tabela curada |
+| `cod_manejo` | inteiro, nulo | `1` | `Cod_Outros_Manejos`: 1 sequeiro, 2 irrigado, 3–5 ver `codigos.csv` |
+| `nome_manejo` | texto, nulo | `Irrigado` | `Nome_Outros_Manejos` como veio |
+| `manejo_efetivo` | texto, nulo | `sequeiro` | Rótulo de `cod_manejo` em minúsculas (`irrigado-com-controle-de-geada`…) ou, nas safras antigas, **tirado do nome da cultura** pela tabela curada (`Trigo Irrigado` → irrigado) |
+| `manejo_origem` | enum, nulo | `coluna` | `coluna` \| `nome_cultura` \| nulo (sem informação) |
+| `cod_nm` | inteiro, nulo | `2` | Nível de Manejo como veio: vazio → nulo, `0` continua `0` (os dois = sem NM, ver `codigos.csv`) |
 | `produtividade_texto` | texto, nulo | `0,75` | Mantido como texto, unidade desconhecida |
-| `portaria_id` | texto (FK) | `spa-2026-205` | Ver `portaria` |
+| `portaria_id` | texto, nulo | `2026-205` | `{ano da data}-{número}`, extraído das 14 grafias vistas (`Port.205_de_30-06-2026`, `port.231_09_12_2016`, `port213_23-10-2017`…); nulo se não seguir nenhum padrão |
+| `portaria_numero` | inteiro, nulo | `205` | |
+| `portaria_data_tabua` | data, nula | `2026-06-30` | A data escrita na tábua; **não dizer se é assinatura ou publicação** (§5.5) |
 | `portaria_original` | texto | `Port.205_de_30-06-2026` | Literal |
 | `riscos` | texto (36 car.) | `000000000000000000000000002222234000` | **Um caractere por decêndio** (ver 3.2) |
-| `linha_origem` | inteiro | `48213` | Posição no CSV; só faz sentido com o `sha256` da versão |
+| `duplicata` | enum, nulo | `identica` | nulo = chave única; `identica`, `portarias_diferentes` ou `riscos_diferentes` (ver `pipeline/README.md`) |
 
 **Chave natural** (o que identifica "a mesma combinação" entre versões):
 `safra + cod_cultura + geocodigo + cod_ciclo + cod_solo + cod_manejo + cod_clima + cod_nm + produtividade_texto`
-(nulos tratados como vazio). Unicidade confirmada em 2025/26; o pipeline confere em **toda** carga. Se houver duplicata, a carga não quebra: as linhas ficam com `duplicata = true` e uma issue é aberta **[validar agro]**.
+(nulos tratados como vazio). Unicidade confirmada em 2025/26; o pipeline confere em **toda** carga. Se houver duplicata, a carga não quebra: as linhas ficam com o tipo de repetição em `duplicata` e o relatório da carga lista os conflitos (`riscos_diferentes`). Na coleta de 2026-12-02: nenhuma repetição de 2021/22 em diante; 7 chaves com riscos diferentes no total (Milho 2ª Safra MS 2017/18 e Mamão BA).
 
 ### 3.2 Como guardar os 36 decêndios
 

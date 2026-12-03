@@ -78,6 +78,8 @@ Nasce **só quando o sha256 muda**. É a unidade do histórico (uma safra tem mu
 
 **Por que a versão é do arquivo e não da safra:** o MAPA republica o arquivo inteiro; uma retificação (`.ret`, `.ret2`) muda linhas no meio da safra sem mudar a safra. Comparar por hash é a única forma confiável.
 
+**Onde fica:** em `versoes.json`, publicado em cada Release de dados (`pipeline/zarc_pipeline/publicar.py`), com os campos acima mais `release`, `arquivos` (links) e `duplicatas`. `resumo_diff` fica nulo até a issue #17. Se uma tábua for bloqueada, o motivo vai em `tabuas.{tabua}.bloqueio` e a versão `atual` não muda.
+
 **Primeira carga:** como não temos as versões antigas, cada tábua começa com **uma** versão (a de 2026-11-27). O histórico de versões cresce a partir daí. O histórico **entre safras** já existe desde 2016/17.
 
 ---

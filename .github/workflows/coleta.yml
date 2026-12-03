@@ -1,8 +1,9 @@
 name: coleta
 
-# Coleta manual da tábua de risco (issue #12) e normalização para Parquet (issue #15).
-# O agendamento e a persistência do estado entre execuções entram com a publicação
-# no Releases/R2 (issues #16 e #18).
+# Coleta manual da tábua de risco (issue #12), normalização para Parquet (issue #15) e
+# Release de dados `dados-AAAA-MM-DD` (issue #16). O Release só nasce quando o sha256 de
+# alguma tábua muda em relação ao `versoes.json` do último Release de dados.
+# O agendamento entra com a publicação no R2 (issue #18).
 on:
   workflow_dispatch:
     inputs:
@@ -10,6 +11,10 @@ on:
         description: "Tábuas separadas por vírgula (vazio = todas)"
         default: "2016-2017"
         required: false
+      publicar:
+        description: "Criar o Release de dados (desligado = só gera os arquivos como artefato)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -17,6 +22,8 @@ permissions:
 jobs:
   coletar:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # criar o Release de dados
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
@@ -34,8 +41,10 @@ jobs:
       - name: Normalizar para Parquet
         working-directory: pipeline
         run: |
+          # Tábua bloqueada não para o job: o relatório dela fica com status "bloqueado",
+          # o publicar não a inclui e o passo "Avisar bloqueios" falha no fim.
           uv run python -m zarc_pipeline.normalizar --tabuas "$RUNNER_TEMP/dl" \
-            --estado "$RUNNER_TEMP/estado" --saida "$RUNNER_TEMP/parquet"
+            --estado "$RUNNER_TEMP/estado" --saida "$RUNNER_TEMP/parquet" || true
       - name: Guardar Parquet e relatórios de qualidade
         if: always()
         uses: actions/upload-artifact@v7
@@ -44,6 +53,59 @@ jobs:
           path: ${{ runner.temp }}/parquet
           if-no-files-found: ignore
           retention-days: 7
+      - name: Montar o Release de dados
+        id: montar
+        working-directory: pipeline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          anterior=$(gh release list --limit 100 --json tagName \
+            --jq '[.[] | select(.tagName | startswith("dados-"))] | sort_by(.tagName) | last | .tagName // ""')
+          args=()
+          if [ -n "$anterior" ]; then
+            gh release download "$anterior" --pattern versoes.json --dir "$RUNNER_TEMP/anterior"
+            args+=(--versoes-anterior "$RUNNER_TEMP/anterior/versoes.json")
+          fi
+          tag="dados-$(date -u +%F)"
+          n=2
+          while gh release view "$tag" >/dev/null 2>&1; do tag="dados-$(date -u +%F).$n"; n=$((n+1)); done
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          status=0
+          uv run python -m zarc_pipeline.publicar --estado "$RUNNER_TEMP/estado" --tabuas "$RUNNER_TEMP/dl" \
+            --parquet "$RUNNER_TEMP/parquet" --saida "$RUNNER_TEMP/release" --release "$tag" \
+            --repo "$GITHUB_REPOSITORY" --commit "$GITHUB_SHA" "${args[@]}" || status=$?
+          echo "bloqueio=$status" >> "$GITHUB_OUTPUT"
+      - name: Criar o Release
+        if: inputs.publicar && hashFiles(format('{0}/release/versoes.json', runner.temp)) != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.montar.outputs.tag }}
+        run: |
+          cd "$RUNNER_TEMP/release"
+          {
+            echo "Tábua de risco do ZARC (MAPA) normalizada pelo zarc-brasil. Licença: CC BY 4.0 (ver LICENSE-DADOS.md)."
+            echo
+            echo "Versões novas neste Release:"
+            jq -r --arg tag "$TAG" '.tabuas[] | .versoes[] | select(.release == $tag)
+              | "- \(.versao_id): \(.linhas) linhas"' versoes.json
+            echo
+            echo "Catálogo de todas as versões atuais: versoes.json. Conferência: sha256sum -c SHA256SUMS."
+          } > "$RUNNER_TEMP/notas.md"
+          gh release create "$TAG" ./* --repo "$GITHUB_REPOSITORY" --title "Dados $TAG" \
+            --notes-file "$RUNNER_TEMP/notas.md" --latest=false
+      - name: Guardar arquivos do Release (conferência)
+        if: always() && !inputs.publicar
+        uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: ${{ runner.temp }}/release
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Avisar bloqueios
+        if: steps.montar.outputs.bloqueio != '0'
+        run: |
+          echo "::error::Alguma tábua foi bloqueada (ver o passo 'Montar o Release de dados'); a versão anterior continua valendo."
+          exit 1
       - name: Guardar estado e diário
         if: always()
         uses: actions/upload-artifact@v7

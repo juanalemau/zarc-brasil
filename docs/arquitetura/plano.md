@@ -295,7 +295,7 @@ Parâmetros: `municipio` (IBGE, obrigatório), `cultura` (obrigatório), `safra`
         {"risco": 30, "de_decendio": 32, "ate_decendio": 32, "inicio": "11-11", "fim": "11-20"},
         {"risco": 40, "de_decendio": 33, "ate_decendio": 33, "inicio": "11-21", "fim": "11-30"}
       ],
-      "portaria": {"texto_original": "Port.205_de_30-06-2025", "numero": 205, "data_assinatura": "2025-06-30", "data_publicacao": null}
+      "portaria": {"texto_original": "Port.205_de_30-06-2025", "numero": 205, "data_tabua": "2025-06-30", "data_publicacao": null}
     }
   ],
   "fonte": {"...": "..."},

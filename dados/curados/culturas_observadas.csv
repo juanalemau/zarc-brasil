@@ -1,0 +1,287 @@
+safra,cod_cultura,nome_cultura_original,linhas,manejos_na_fonte,climas_na_fonte
+2016-2017,12010560176011,Algodão Herbáceo,90,,
+2016-2017,12010900000011,Arroz Sequeiro,90,,
+2016-2017,12013560093041,Feijão Caupi,90,,
+2016-2017,12015080000021,Milho 2ª Safra,25710,,
+2016-2017,12017100000031,Trigo Sequeiro,27603,,
+2017-2018,12010560176011,Algodão Herbáceo,90,,
+2017-2018,12010900000011,Arroz Sequeiro,22833,,
+2017-2018,12013560093041,Feijão Caupi,288,,
+2017-2018,12015080000011,Milho,49572,,
+2017-2018,12015080000021,Milho 2ª Safra,27006,,
+2017-2018,12016720000011,Soja,41211,,
+2017-2018,12017100000031,Trigo Sequeiro,27540,,
+2018-2019,12010560176011,Algodão Herbáceo,90,,
+2018-2019,12010640000011,Amendoim,18198,,
+2018-2019,12010900000011,Arroz Sequeiro,33048,,
+2018-2019,12010900000051,Arroz Irrigado,5964,,
+2018-2019,12013560000021,Feijão 2ª Safra,36279,,
+2018-2019,12013560093041,Feijão Caupi,5194,,
+2018-2019,12015080000011,Milho,49572,,
+2018-2019,12015080000021,Milho 2ª Safra,27222,,
+2018-2019,12016720000011,Soja,41211,,
+2018-2019,12017100000031,Trigo Sequeiro,27540,,
+2018-2019,12017100453031,Trigo - Duplo Propósito,4764,,
+2019-2020,12010560176011,Algodão Herbáceo,38889,,
+2019-2020,12010640000011,Amendoim,18198,,
+2019-2020,12010900000011,Arroz Sequeiro,33048,,
+2019-2020,12010900000051,Arroz Irrigado,5964,,
+2019-2020,12013560000011,Feijão 1ª Safra,36234,,
+2019-2020,12013560000021,Feijão 2ª Safra,36279,,
+2019-2020,12013560093041,Feijão Caupi,1229,,
+2019-2020,12015080000011,Milho,49572,,
+2019-2020,12015080000021,Milho 2ª Safra,26790,,
+2019-2020,12015080000811,Milho 1ª Safra consorciado com Braquiária,16281,,
+2019-2020,12015080000821,Milho 2ª Safra consorciado com Braquiária,26793,,
+2019-2020,12016720000011,Soja,41211,,
+2019-2020,12017100000031,Trigo Sequeiro,18090,,
+2019-2020,12017100000051,Trigo Irrigado,21438,,
+2019-2020,12017100453031,Trigo - Duplo Propósito,4764,,
+2020-2021,12010560176011,Algodão Herbáceo,36669,,
+2020-2021,12010640000011,Amendoim,50130,,
+2020-2021,12010900000011,Arroz Sequeiro,33048,,
+2020-2021,12010900000051,Arroz Irrigado,5964,,
+2020-2021,12011000000031,Aveia Sequeiro,24721,,
+2020-2021,12011000000051,Aveia Irrigada,16416,,
+2020-2021,12012320000031,Cevada Grãos Sequeiro,16524,,
+2020-2021,12012320000051,Cevada Grãos Irrigada,15705,,
+2020-2021,12013560000011,Feijão 1ª Safra,36234,,
+2020-2021,12013560000021,Feijão 2ª Safra,36279,,
+2020-2021,12013560093041,Feijão Caupi,20241,,
+2020-2021,12014720000011,Mamona Semi-árido Sequeiro,30096,,
+2020-2021,12014720000041,Mamona,66840,,
+2020-2021,12015080000011,Milho,47754,,
+2020-2021,12015080000021,Milho 2ª Safra,19524,,
+2020-2021,12015080000811,Milho 1ª Safra consorciado com Braquiária,44671,,
+2020-2021,12015080000821,Milho 2ª Safra consorciado com Braquiária,26793,,
+2020-2021,12016720000011,Soja,41354,,
+2020-2021,12016740174011,Sorgo Granífero,30258,,
+2020-2021,12017100000031,Trigo Sequeiro,27135,,
+2020-2021,12017100000051,Trigo Irrigado,21438,,
+2020-2021,12017100453031,Trigo - Duplo Propósito,4764,,
+2021-2022,12010560176011,Algodão Herbáceo,37058,,
+2021-2022,12010640000011,Amendoim,50130,,
+2021-2022,12010900000011,Arroz Sequeiro,33048,,
+2021-2022,12010900000051,Arroz Irrigado,12255,,
+2021-2022,12011000000031,Aveia Sequeiro,11675,,
+2021-2022,12011000000051,Aveia Irrigada,14391,,
+2021-2022,12012320000031,Cevada Grãos Sequeiro,6039,,
+2021-2022,12012320000051,Cevada Grãos Irrigada,6471,,
+2021-2022,12013560000011,Feijão 1ª Safra,36234,,
+2021-2022,12013560000021,Feijão 2ª Safra,30262,,
+2021-2022,12013560093041,Feijão Caupi,31187,,
+2021-2022,12013760000011,Girassol,33420,,
+2021-2022,12014720000011,Mamona Semi-árido Sequeiro,30096,,
+2021-2022,12014720000041,Mamona,61270,,
+2021-2022,12015080000011,Milho,45425,,
+2021-2022,12015080000021,Milho 2ª Safra,18632,,
+2021-2022,12015080000811,Milho 1ª Safra consorciado com Braquiária,38492,,
+2021-2022,12015080000821,Milho 2ª Safra consorciado com Braquiária,17840,,
+2021-2022,12016720000011,Soja,40594,,
+2021-2022,12016740174011,Sorgo Granífero,48194,,
+2021-2022,12016740174021,Sorgo Granífero 2ª Safra,49508,,
+2021-2022,12016740330011,Sorgo Forrageiro,47375,,
+2021-2022,12016740330021,Sorgo Forrageiro 2ª Safra,48670,,
+2021-2022,12017100000031,Trigo Sequeiro,19431,,
+2021-2022,12017100000051,Trigo Irrigado,16605,,
+2021-2022,12017100453031,Trigo - Duplo Propósito,4449,,
+2022-2023,12010560176011,Algodão Herbáceo,34487,,
+2022-2023,12010640000011,Amendoim,50130,,
+2022-2023,12010900000011,Arroz Sequeiro,25608,,
+2022-2023,12010900000051,Arroz Irrigado,9939,,
+2022-2023,12011000000031,Aveia Sequeiro,11675,,
+2022-2023,12011000000051,Aveia Irrigada,14391,,
+2022-2023,12012320000031,Cevada Grãos Sequeiro,6156,,
+2022-2023,12012320000051,Cevada Grãos Irrigada,6471,,
+2022-2023,12013560000011,Feijão 1ª Safra,36234,,
+2022-2023,12013560000021,Feijão 2ª Safra,30803,,
+2022-2023,12013560093041,Feijão Caupi,31187,,
+2022-2023,12013760000011,Girassol,29171,,
+2022-2023,12014720000011,Mamona Semi-árido Sequeiro,10657,,
+2022-2023,12014720000041,Mamona,55085,,
+2022-2023,12015080000011,Milho,43205,,
+2022-2023,12015080000021,Milho 2ª Safra,18632,,
+2022-2023,12015080000811,Milho 1ª Safra consorciado com Braquiária,41374,,
+2022-2023,12015080000821,Milho 2ª Safra consorciado com Braquiária,17863,,
+2022-2023,12016720000011,Soja,40536,,
+2022-2023,12016740174011,Sorgo Granífero,48194,,
+2022-2023,12016740174021,Sorgo Granífero 2ª Safra,49508,,
+2022-2023,12016740330011,Sorgo Forrageiro,47375,,
+2022-2023,12016740330021,Sorgo Forrageiro 2ª Safra,48670,,
+2022-2023,12017100000031,Trigo Sequeiro,19431,,
+2022-2023,12017100000051,Trigo Irrigado,16605,,
+2022-2023,12017100453031,Trigo - Duplo Propósito,4449,,
+2023-2024,12010560176011,Algodão Herbáceo,34487,,
+2023-2024,12010640000011,Amendoim,50130,,
+2023-2024,12010900000011,Arroz Sequeiro,25608,,
+2023-2024,12010900000051,Arroz Irrigado,9939,,
+2023-2024,12011000000031,Aveia Sequeiro,35207,,
+2023-2024,12011000000051,Aveia Irrigada,25602,,
+2023-2024,12011860000031,Canola,4197,Sequeiro,Não se aplica
+2023-2024,12012320000031,Cevada Grãos Sequeiro,35666,,
+2023-2024,12012320000051,Cevada Grãos Irrigada,28266,,
+2023-2024,12012320098031,Cevada Cervejeira,26766,Irrigado | Sequeiro,Não se aplica
+2023-2024,12013560000011,Feijão 1ª Safra,36234,,
+2023-2024,12013560000021,Feijão 2ª Safra,30803,,
+2023-2024,12013560093041,Feijão Caupi,31187,,
+2023-2024,12013760000011,Girassol,29171,,
+2023-2024,12014720000011,Mamona Semi-árido Sequeiro,10657,,
+2023-2024,12014720000041,Mamona,51784,,
+2023-2024,12015080000011,Milho,43205,,
+2023-2024,12015080000021,Milho 2ª Safra,18632,,
+2023-2024,12015080000811,Milho 1ª Safra consorciado com Braquiária,41374,,
+2023-2024,12015080000821,Milho 2ª Safra consorciado com Braquiária,17863,,
+2023-2024,12016720000011,Soja,74364,,
+2023-2024,12016740174011,Sorgo Granífero,48194,,
+2023-2024,12016740174021,Sorgo Granífero 2ª Safra,49508,,
+2023-2024,12016740330011,Sorgo Forrageiro,47375,,
+2023-2024,12016740330021,Sorgo Forrageiro 2ª Safra,48670,,
+2023-2024,12017100000031,Trigo Sequeiro,38734,,
+2023-2024,12017100000051,Trigo Irrigado,33234,,
+2023-2024,12017100453031,Trigo - Duplo Propósito,8891,,
+2024-2025,12010560176011,Algodão Herbáceo,34487,Sequeiro,Não se aplica
+2024-2025,12010640000011,Amendoim,50130,Sequeiro,Não se aplica
+2024-2025,12010900000011,Arroz,35547,Irrigado | Sequeiro,Não se aplica
+2024-2025,12011000000031,Aveia,60809,Irrigado | Sequeiro,Não se aplica
+2024-2025,12012320000031,Cevada Grãos,63932,Irrigado | Sequeiro,Não se aplica
+2024-2025,12012320098031,Cevada Cervejeira,26766,Irrigado | Sequeiro,Não se aplica
+2024-2025,12013560000011,Feijão,36234,Sequeiro,Não se aplica
+2024-2025,12013560000021,Feijão 2ª Safra,30803,Sequeiro,Não se aplica
+2024-2025,12013560093041,Feijão Caupi,31187,Sequeiro,Não se aplica
+2024-2025,12013760000011,Girassol,29171,Sequeiro,Não se aplica
+2024-2025,12014720000011,Mamona,10657,Sequeiro,Semiárido
+2024-2025,12014720000041,Mamona,51784,Sequeiro,Não se aplica
+2024-2025,12015080000011,Milho 1ª Safra,43205,Sequeiro,Não se aplica
+2024-2025,12015080000021,Milho 2ª Safra,18632,Sequeiro,Não se aplica
+2024-2025,12015080000811,Milho 1ª Safra consorciado com Braquiária,41374,Sequeiro,Não se aplica
+2024-2025,12015080000821,Milho 2ª Safra consorciado com Braquiária,17863,Sequeiro,Não se aplica
+2024-2025,12016720000011,Soja,74091,Sequeiro,Não se aplica
+2024-2025,12016740174011,Sorgo Granífero,48194,Sequeiro,Não se aplica
+2024-2025,12016740174021,Sorgo Granífero 2ª Safra,49508,Sequeiro,Não se aplica
+2024-2025,12016740330011,Sorgo Forrageiro,47375,Sequeiro,Não se aplica
+2024-2025,12016740330021,Sorgo Forrageiro 2ª Safra,48670,Sequeiro,Não se aplica
+2024-2025,12017100000031,Trigo,71968,Irrigado | Sequeiro,Não se aplica
+2024-2025,12017100453031,Trigo - Duplo Propósito,8891,Sequeiro,Não se aplica
+2025-2026,12010560176011,Algodão Herbáceo,34493,Sequeiro,Não se aplica
+2025-2026,12010640000011,Amendoim,50139,Sequeiro,Não se aplica
+2025-2026,12010900000011,Arroz,35556,Irrigado | Sequeiro,Não se aplica
+2025-2026,12011000000031,Aveia,60809,Irrigado | Sequeiro,Não se aplica
+2025-2026,12012320000031,Cevada Grãos,63932,Irrigado | Sequeiro,Não se aplica
+2025-2026,12012320098031,Cevada Cervejeira,26766,Irrigado | Sequeiro,Não se aplica
+2025-2026,12013560000011,Feijão,101026,Irrigado | Sequeiro,Não se aplica
+2025-2026,12013560000021,Feijão 2ª Safra,41076,Sequeiro,Não se aplica
+2025-2026,12013560093041,Feijão Caupi,31196,Sequeiro,Não se aplica
+2025-2026,12013760000011,Girassol,29177,Sequeiro,Não se aplica
+2025-2026,12014720000011,Mamona,10657,Sequeiro,Semiárido
+2025-2026,12014720000041,Mamona,51795,Sequeiro,Não se aplica
+2025-2026,12015080000011,Milho 1ª Safra,43214,Sequeiro,Não se aplica
+2025-2026,12015080000021,Milho 2ª Safra,18638,Sequeiro,Não se aplica
+2025-2026,12015080000811,Milho 1ª Safra consorciado com Braquiária,41383,Sequeiro,Não se aplica
+2025-2026,12015080000821,Milho 2ª Safra consorciado com Braquiária,17869,Sequeiro,Não se aplica
+2025-2026,12016720000011,Soja,94605,Sequeiro,Não se aplica
+2025-2026,12016740174011,Sorgo Granífero,48203,Sequeiro,Não se aplica
+2025-2026,12016740174021,Sorgo Granífero 2ª Safra,49517,Sequeiro,Não se aplica
+2025-2026,12016740330011,Sorgo Forrageiro,47384,Sequeiro,Não se aplica
+2025-2026,12016740330021,Sorgo Forrageiro 2ª Safra,48679,Sequeiro,Não se aplica
+2025-2026,12017100000031,Trigo,71968,Irrigado | Sequeiro,Não se aplica
+2025-2026,12017100453031,Trigo - Duplo Propósito,8891,Sequeiro,Não se aplica
+2026-2027,12010560176011,Algodão Herbáceo,34493,Sequeiro,Não se aplica
+2026-2027,12010640000011,Amendoim,50139,Sequeiro,Não se aplica
+2026-2027,12010900000011,Arroz,35556,Irrigado | Sequeiro,Não se aplica
+2026-2027,12011000000031,Aveia,60809,Irrigado | Sequeiro,Não se aplica
+2026-2027,12012320000031,Cevada Grãos,63932,Irrigado | Sequeiro,Não se aplica
+2026-2027,12012320098031,Cevada Cervejeira,26766,Irrigado | Sequeiro,Não se aplica
+2026-2027,12013560000011,Feijão,101009,Irrigado | Sequeiro,Não se aplica
+2026-2027,12013560000021,Feijão 2ª Safra,41068,Sequeiro,Não se aplica
+2026-2027,12013560093041,Feijão Caupi,31196,Sequeiro,Não se aplica
+2026-2027,12013760000011,Girassol,45327,Sequeiro,Não se aplica
+2026-2027,12014720000011,Mamona,10657,Sequeiro,Semiárido
+2026-2027,12014720000041,Mamona,51795,Sequeiro,Não se aplica
+2026-2027,12015080000011,Milho 1ª Safra,81717,Sequeiro,Não se aplica
+2026-2027,12015080000021,Milho 2ª Safra,36503,Sequeiro,Não se aplica
+2026-2027,12015080000811,Milho 1ª Safra consorciado com Braquiária,67989,Sequeiro,Não se aplica
+2026-2027,12015080000821,Milho 2ª Safra consorciado com Braquiária,36503,Sequeiro,Não se aplica
+2026-2027,12016720000011,Soja,139791,Sequeiro,Não se aplica
+2026-2027,12016740174011,Sorgo Granífero,48194,Sequeiro,Não se aplica
+2026-2027,12016740174021,Sorgo Granífero 2ª Safra,49508,Sequeiro,Não se aplica
+2026-2027,12016740330011,Sorgo Forrageiro,47375,Sequeiro,Não se aplica
+2026-2027,12016740330021,Sorgo Forrageiro 2ª Safra,48670,Sequeiro,Não se aplica
+2026-2027,12017100000031,Trigo,71968,Irrigado | Sequeiro,Não se aplica
+2026-2027,12017100453031,Trigo - Duplo Propósito,8891,Sequeiro,Não se aplica
+olericola,12010580216041,Alho Nobre,13170,Irrigado,Subtropical | Tropical
+olericola,12011180181041,Batata Indústria,10709,Irrigado | Sequeiro,Não se aplica
+olericola,12011180371041,Batata Mesa,11956,Irrigado | Sequeiro,Não se aplica
+olericola,12012200000041,Cebola,221613,Irrigado | Sequeiro,Não se aplica
+olericola,12012200092041,Cebola Plantio com Bulbinho,37729,Irrigado | Sequeiro,Não se aplica
+olericola,12015020000041,Melão,142457,Irrigado | Irrigado semi-protegido | Sequeiro | Sequeiro semi-protegido,Subtropical | Tropical
+olericola,12016940181041,Tomate industrial,61464,Irrigado,Não se aplica
+perene,12010160000041,Açaí Produção,18372,Irrigado,Não se aplica
+perene,12010380000041,Sisal,2043,Sequeiro,Não se aplica
+perene,12011160500041,Banana Prata Produção,19166,Irrigado | Sequeiro,Não se aplica
+perene,12011160501041,Banana Maçã Produção,21148,Irrigado | Sequeiro,Não se aplica
+perene,12011160502041,Banana Cevendish Produção,17062,Irrigado | Sequeiro,Não se aplica
+perene,12011420000041,Cacau Produção,10774,Irrigado | Sequeiro,Não se aplica
+perene,12011420505041,Cacau SAF Produção,186,Sequeiro,Não se aplica
+perene,12011580048041,Café Arábica Produção,16675,Irrigado | Sequeiro,Não se aplica
+perene,12011580260041,Café Canéfora Produção,41188,Irrigado | Sequeiro,Não se aplica
+perene,12011780437041,Caju Anão Produção ,12792,Sequeiro,Não se aplica
+perene,12011840000011,Cana-de-Açúcar (outros fins),27426,Sequeiro,Não se aplica
+perene,12011840021011,Cana-de-Açúcar (açúcar e álcool),15152,Irrigado | Sequeiro,Não se aplica
+perene,12013140000041,Dendê,912,Sequeiro,Não se aplica
+perene,12014140000041,Laranja Produção,43790,Sequeiro,Ameno | Quente
+perene,12014340000041,Lima Produção,11855,Sequeiro,Ameno | Quente
+perene,12014460000041,Limão Produção,23705,Sequeiro,Ameno | Quente
+perene,12014620000041,Maçã Produção,5523,Irrigado | Sequeiro,Alta disponibilidade de frio | Baixa disponibilidade de frio | Média disponibilidade de frio
+perene,12014700000041,Mamão,14454,Irrigado | Sequeiro,Não se aplica
+perene,12014755434041,Macaúba (Acrocomia intumescens)  Produção,47082,Irrigado | Sequeiro,Não se aplica
+perene,12014755435041,Macaúba (Acrocomia totai) Produção,53453,Irrigado | Sequeiro,Não se aplica
+perene,12014755436041,Macaúba (Acrocomia aculeata) Produção,51241,Irrigado | Sequeiro,Não se aplica
+perene,12014760000011,"Mandioca (aipim, macaxeira)",16710,Sequeiro,Não se aplica
+perene,12014800000041,Manga,4101,Irrigado | Sequeiro,Não se aplica
+perene,12014920000041,Maracujá,54220,Irrigado | Sequeiro,Não se aplica
+perene,12015240181041,Nectarina Produção Indústria,26642,Irrigado | Irrigado com controle de geada | Sequeiro,Não se aplica
+perene,12015240371041,Nectarina Produção Mesa,25876,Irrigado | Irrigado com controle de geada | Sequeiro,Não se aplica
+perene,12015300000041,Oliva (Azeitona),1144,Sequeiro,Não se aplica
+perene,12015640000041,Palma Forrageira,8217,Sequeiro,Não se aplica
+perene,12015880181041,Pêssego Produção Indústria,26642,Irrigado | Irrigado com controle de geada | Sequeiro,Não se aplica
+perene,12015880371041,Pêssego Produção Mesa,25876,Irrigado | Irrigado com controle de geada | Sequeiro,Não se aplica
+perene,12016080000041,Pomelo Produção,11647,Sequeiro,Ameno | Quente
+perene,12016780000041,Tangerina Produção,34048,Sequeiro,Ameno | Quente
+perene,12016960000041,Toranja Produção,11647,Sequeiro,Ameno | Quente
+perene,12017280181011,Uva Industrial,20292,Irrigado | Sequeiro,Subtropical Ameno | Subtropical Frio | Tropical
+perene,12017280181021,Uva Industrial 2ª Safra,1197,Sequeiro,Subtropical Ameno
+perene,12017280371011,Uva Mesa,20292,Irrigado | Sequeiro,Subtropical Ameno | Subtropical Frio | Tropical
+perene,12017280371021,Uva Mesa 2ª Safra,1197,Sequeiro,Subtropical Ameno
+perene,13120160000041,Açaí Implatação,18372,Irrigado,Não se aplica
+perene,13121160500041,Banana Prata Implantação,26097,Irrigado | Sequeiro,Não se aplica
+perene,13121160501041,Banana Maçã Implantação,28254,Irrigado | Sequeiro,Não se aplica
+perene,13121160502041,Banana Cavendish Implantação,23696,Irrigado | Sequeiro,Não se aplica
+perene,13121420000041,Cacau Implantação,10701,Irrigado | Sequeiro,Não se aplica
+perene,13121420505041,Cacau SAF Implantação,186,Sequeiro,Não se aplica
+perene,13121580048001,Café Arábica Implantação,16899,Irrigado | Sequeiro,Não se aplica
+perene,13121580260001,Café Canéfora Implantação,40929,Irrigado | Sequeiro,Não se aplica
+perene,13121780437041,Caju Anão Implantação,12792,Sequeiro,Não se aplica
+perene,13124140000041,Laranja Implantação,43782,Sequeiro,Ameno | Quente
+perene,13124340000041,Lima Implantação,11853,Sequeiro,Ameno | Quente
+perene,13124460000041,Limão Implantação,23701,Sequeiro,Ameno | Quente
+perene,13124620000041,Maçã Implantação,5494,Irrigado | Sequeiro,Alta disponibilidade de frio | Baixa disponibilidade de frio | Média disponibilidade de frio
+perene,13124755434041,Macaúba (Acrocomia intumescens)  Implantação,47082,Irrigado | Sequeiro,Não se aplica
+perene,13124755435041,Macaúba (Acrocomia totai) Implantação,53453,Irrigado | Sequeiro,Não se aplica
+perene,13124755436041,Macaúba (Acrocomia aculeata)  Implantação,51241,Irrigado | Sequeiro,Não se aplica
+perene,13125240181041,Nectarina Implantação Indústria,29538,Irrigado | Irrigado com controle de geada | Sequeiro,Não se aplica
+perene,13125240371041,Nectarina Implantação Mesa,25876,Irrigado | Irrigado com controle de geada | Sequeiro,Não se aplica
+perene,13125880181041,Pêssego Implantação Indústria,29538,Irrigado | Irrigado com controle de geada | Sequeiro,Não se aplica
+perene,13125880371041,Pêssego Implantação Mesa,25876,Irrigado | Irrigado com controle de geada | Sequeiro,Não se aplica
+perene,13126080000041,Pomelo Implantação,11646,Sequeiro,Ameno | Quente
+perene,13126780000041,Tangerina Implantação,34043,Sequeiro,Ameno | Quente
+perene,13126960000041,Toranja Implantação,11646,Sequeiro,Ameno | Quente
+sem-safra,10000000000001,Forrageira Pecuária,131250,Sequeiro,Não se aplica
+sem-safra,12010040000041,Abacaxi,37527,Sequeiro,Não se aplica
+sem-safra,12010900000011,Arroz,14334,Irrigado,Tropical
+sem-safra,12011860000031,Canola,58815,Irrigado | Sequeiro,Não se aplica | Tropical
+sem-safra,12012300000031,Centeio,33636,Sequeiro,Não se aplica
+sem-safra,12013740000011,Gergelim,63775,Sequeiro,Não se aplica
+sem-safra,12013840000031,Grão de Bico,62126,Irrigado | Sequeiro,Não se aplica
+sem-safra,12015000000041,Melancia,144702,Irrigado | Sequeiro,Ameno | Quente
+sem-safra,12015060000021,Milheto,50130,Sequeiro,Não se aplica
+sem-safra,12017140000031,Triticale,71968,Irrigado | Sequeiro,Não se aplica

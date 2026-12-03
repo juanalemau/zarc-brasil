@@ -23,12 +23,15 @@ import hashlib
 import json
 import os
 import sys
+import urllib.request
 import zipfile
 from compression import zstd
 from datetime import UTC, datetime
 from pathlib import Path
 
 import duckdb
+
+from . import USER_AGENT, diferencas
 
 RAIZ = Path(__file__).resolve().parents[2]
 QUEDA_MAXIMA = 0.05
@@ -72,6 +75,25 @@ def dicionarios_zip(curados: Path, destino: Path) -> None:
             info = zipfile.ZipInfo(f"dicionarios/{arq.name}", date_time=(2026, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(info, arq.read_bytes())
+
+
+def arquivo_anterior(url: str, anteriores: Path | None, cache: Path) -> Path:
+    """Arquivo de um Release anterior: da pasta `--anteriores` (mesmo nome) ou baixado pelo link."""
+    nome = url.rsplit("/", 1)[-1]
+    if anteriores and (anteriores / nome).exists():
+        return anteriores / nome
+    destino = cache / nome
+    if not destino.exists():
+        cache.mkdir(parents=True, exist_ok=True)
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        with urllib.request.urlopen(req, timeout=300) as r, destino.open("wb") as f:
+            while bloco := r.read(1 << 20):
+                f.write(bloco)
+    return destino
+
+
+def nome_diferencas(versao_id: str) -> str:
+    return f"zarc-diferencas-{versao_id.replace('@', '_')}.parquet"
 
 
 def ler_json(caminho: Path | None) -> dict:
@@ -135,6 +157,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--versoes-anterior", type=Path)
     p.add_argument("--commit", default="", help="commit do código que gerou")
     p.add_argument("--curados", type=Path, default=RAIZ / "dados" / "curados")
+    p.add_argument("--anteriores", type=Path, help="pasta com arquivos de Releases anteriores (senão, baixa)")
     a = p.parse_args(argv)
 
     estado = ler_json(a.estado / "estado.json")
@@ -156,25 +179,48 @@ def main(argv: list[str] | None = None) -> int:
 
     base = f"https://github.com/{a.repo}/releases/download/{a.release}"
     agora = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    con = duckdb.connect()
+    cache = a.saida.parent / f".anteriores-{a.release}"
     for tabua, v in novas.items():
         print(f"{tabua}: nova versão {v['versao_id']} (antes: {v['versao_anterior_id']})", flush=True)
         pq = a.saida / f"zarc-{tabua}.parquet"
         pq.write_bytes((a.parquet / f"zarc-{tabua}.parquet").read_bytes())
         exportar_ndjson(pq, a.saida / f"zarc-{tabua}.ndjson.gz")
         comprimir_zstd(a.tabuas / f"tabua-{tabua}.csv", a.saida / f"fonte-original-{tabua}.csv.zst")
+        nomes = [
+            ("parquet", f"zarc-{tabua}.parquet"),
+            ("ndjson", f"zarc-{tabua}.ndjson.gz"),
+            ("original", f"fonte-original-{tabua}.csv.zst"),
+            ("historico", f"zarc-historico-{tabua}.parquet"),
+        ]
+        # Diferenças e histórico (issue #17): precisam do Parquet e do histórico da versão anterior.
+        v_ant = next(
+            (x for x in anterior.get("tabuas", {}).get(tabua, {}).get("versoes", [])
+             if x["versao_id"] == v["versao_anterior_id"]),
+            None,
+        )  # fmt: skip
+        hist_ant = None
+        if v_ant:
+            pq_ant = arquivo_anterior(v_ant["arquivos"]["parquet"], a.anteriores, cache)
+            v["resumo_diff"] = diferencas.diferencas(
+                con, pq_ant, pq, v_ant["versao_id"], v["versao_id"], a.saida / nome_diferencas(v["versao_id"])
+            )
+            nomes.append(("diferencas", nome_diferencas(v["versao_id"])))
+            print(f"  diferenças: { ({k: v['resumo_diff'][k] for k in ('novas', 'removidas', 'alteradas')}) }")
+            if url := v_ant["arquivos"].get("historico"):
+                hist_ant = arquivo_anterior(url, a.anteriores, cache)
+            else:  # versão publicada antes do histórico existir: começa por ela
+                hist_ant = cache / f"semente-historico-{tabua}.parquet"
+                diferencas.historico(con, None, pq_ant, v_ant["versao_id"], hist_ant)
+        v["historico"] = diferencas.historico(
+            con, hist_ant, pq, v["versao_id"], a.saida / f"zarc-historico-{tabua}.parquet"
+        )
         v |= {
             "release": a.release,
             "publicado_em": agora,
             "pipeline_commit": a.commit or None,
             "status": "publicada",
-            "arquivos": {
-                k: f"{base}/{nome}"
-                for k, nome in (
-                    ("parquet", f"zarc-{tabua}.parquet"),
-                    ("ndjson", f"zarc-{tabua}.ndjson.gz"),
-                    ("original", f"fonte-original-{tabua}.csv.zst"),
-                )
-            },
+            "arquivos": {k: f"{base}/{nome}" for k, nome in nomes},
         }
 
     # Catálogo: tudo o que havia + as versões novas; a anterior de cada tábua vira `substituida`.

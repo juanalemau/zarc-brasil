@@ -277,7 +277,8 @@ Também ficam aqui: `vigente_desde`/`vigente_ate` (se um código mudar de signif
 | `orgao` | `SPA/MAPA` | |
 | `numero` | `205` | |
 | `ano` | `2026` | a numeração reinicia por ano civil |
-| `data_assinatura` | `2026-06-30` | **é o que vem na tábua** |
+| `data_tabua` | `2026-06-30` | a data escrita na coluna `Portaria` da tábua; **não dizer se é assinatura ou publicação** (na maioria dos casos conferidos é a do DOU, mas varia — docs/agro/revisao-culturas.md) |
+| `data_assinatura` | `2026-06-30` \| nulo | só quando conferida na própria portaria |
 | `data_publicacao_dou` | `2026-07-03` \| nulo | só quando conferido no DOU (futuro INLABS) |
 | `retificacao` | `0`, `1`, `2` | quando houver indício (`.ret`, `.ret2`) |
 | `url_pdf` | nulo no MVP | preenchido quando mapeado |
@@ -422,7 +423,7 @@ Número de fatias: no máximo cerca de 5.571 municípios × 11 safras ≈ 61 mil
       ]
     }
   },
-  "portarias": {"spa-2025-205": {"original": "Port.205_de_30-06-2025", "numero": 205, "data_assinatura": "2025-06-30"}}
+  "portarias": {"spa-2025-205": {"original": "Port.205_de_30-06-2025", "numero": 205, "data_tabua": "2025-06-30"}}
 }
 ```
 

@@ -1,0 +1,99 @@
+cultura_id,nome,grupo,tipo_safra,na_api
+abacaxi,Abacaxi,abacaxi,sem_safra,false
+acai-implantacao,Açaí Implantação,acai,perene,false
+acai-producao,Açaí Produção,acai,perene,false
+algodao-herbaceo,Algodão Herbáceo,algodao,1a_safra,false
+alho-nobre,Alho Nobre,alho,olericola,false
+amendoim,Amendoim,amendoim,1a_safra,false
+arroz,Arroz,arroz,1a_safra,false
+aveia,Aveia,aveia,inverno,false
+banana-cavendish-implantacao,Banana Cavendish Implantação,banana,perene,false
+banana-cavendish-producao,Banana Cavendish Produção,banana,perene,false
+banana-maca-implantacao,Banana Maçã Implantação,banana,perene,false
+banana-maca-producao,Banana Maçã Produção,banana,perene,false
+banana-prata-implantacao,Banana Prata Implantação,banana,perene,false
+banana-prata-producao,Banana Prata Produção,banana,perene,false
+batata-industria,Batata Indústria,batata,olericola,false
+batata-mesa,Batata Mesa,batata,olericola,false
+cacau-implantacao,Cacau Implantação,cacau,perene,false
+cacau-producao,Cacau Produção,cacau,perene,false
+cacau-saf-implantacao,Cacau SAF Implantação,cacau,perene,false
+cacau-saf-producao,Cacau SAF Produção,cacau,perene,false
+cafe-arabica-implantacao,Café Arábica Implantação,cafe,perene,false
+cafe-arabica-producao,Café Arábica Produção,cafe,perene,false
+cafe-canefora-implantacao,Café Canéfora Implantação,cafe,perene,false
+cafe-canefora-producao,Café Canéfora Produção,cafe,perene,false
+caju-anao-implantacao,Caju Anão Implantação,caju,perene,false
+caju-anao-producao,Caju Anão Produção,caju,perene,false
+cana-de-acucar-acucar-e-alcool,Cana-de-Açúcar (açúcar e álcool),cana-de-acucar,perene,false
+cana-de-acucar-outros-fins,Cana-de-Açúcar (outros fins),cana-de-acucar,perene,false
+canola,Canola,canola,sem_safra,false
+cebola,Cebola,cebola,olericola,false
+cebola-plantio-com-bulbinho,Cebola Plantio com Bulbinho,cebola,olericola,false
+centeio,Centeio,centeio,sem_safra,false
+cevada-cervejeira,Cevada Cervejeira,cevada,inverno,false
+cevada-graos,Cevada Grãos,cevada,inverno,false
+dende,Dendê,dende,perene,false
+feijao,Feijão,feijao,1a_safra,false
+feijao-2a-safra,Feijão 2ª Safra,feijao,2a_safra,false
+feijao-caupi,Feijão Caupi,feijao-caupi,1a_safra,false
+forrageira-pecuaria,Forrageira Pecuária,forrageira-pecuaria,sem_safra,false
+gergelim,Gergelim,gergelim,sem_safra,false
+girassol,Girassol,girassol,1a_safra,false
+grao-de-bico,Grão-de-bico,grao-de-bico,sem_safra,false
+laranja-implantacao,Laranja Implantação,citros,perene,false
+laranja-producao,Laranja Produção,citros,perene,false
+lima-implantacao,Lima Implantação,citros,perene,false
+lima-producao,Lima Produção,citros,perene,false
+limao-implantacao,Limão Implantação,citros,perene,false
+limao-producao,Limão Produção,citros,perene,false
+maca-implantacao,Maçã Implantação,maca,perene,false
+maca-producao,Maçã Produção,maca,perene,false
+macauba-acrocomia-aculeata-implantacao,Macaúba (Acrocomia aculeata) Implantação,macauba,perene,false
+macauba-acrocomia-aculeata-producao,Macaúba (Acrocomia aculeata) Produção,macauba,perene,false
+macauba-acrocomia-intumescens-implantacao,Macaúba (Acrocomia intumescens) Implantação,macauba,perene,false
+macauba-acrocomia-intumescens-producao,Macaúba (Acrocomia intumescens) Produção,macauba,perene,false
+macauba-acrocomia-totai-implantacao,Macaúba (Acrocomia totai) Implantação,macauba,perene,false
+macauba-acrocomia-totai-producao,Macaúba (Acrocomia totai) Produção,macauba,perene,false
+mamao,Mamão,mamao,perene,false
+mamona,Mamona,mamona,1a_safra,false
+mandioca-aipim-macaxeira,"Mandioca (aipim, macaxeira)",mandioca,perene,false
+manga,Manga,manga,perene,false
+maracuja,Maracujá,maracuja,perene,false
+melancia,Melancia,melancia,sem_safra,false
+melao,Melão,melao,olericola,false
+milheto,Milheto,milheto,sem_safra,false
+milho-1a-safra,Milho 1ª Safra,milho,1a_safra,true
+milho-1a-safra-consorciado-com-braquiaria,Milho 1ª Safra consorciado com Braquiária,milho,1a_safra,true
+milho-2a-safra,Milho 2ª Safra,milho,2a_safra,true
+milho-2a-safra-consorciado-com-braquiaria,Milho 2ª Safra consorciado com Braquiária,milho,2a_safra,true
+nectarina-implantacao-industria,Nectarina Implantação Indústria,nectarina,perene,false
+nectarina-implantacao-mesa,Nectarina Implantação Mesa,nectarina,perene,false
+nectarina-producao-industria,Nectarina Produção Indústria,nectarina,perene,false
+nectarina-producao-mesa,Nectarina Produção Mesa,nectarina,perene,false
+oliva-azeitona,Oliva (Azeitona),oliva,perene,false
+palma-forrageira,Palma Forrageira,palma-forrageira,perene,false
+pessego-implantacao-industria,Pêssego Implantação Indústria,pessego,perene,false
+pessego-implantacao-mesa,Pêssego Implantação Mesa,pessego,perene,false
+pessego-producao-industria,Pêssego Produção Indústria,pessego,perene,false
+pessego-producao-mesa,Pêssego Produção Mesa,pessego,perene,false
+pomelo-implantacao,Pomelo Implantação,citros,perene,false
+pomelo-producao,Pomelo Produção,citros,perene,false
+sisal,Sisal,sisal,perene,false
+soja,Soja,soja,1a_safra,true
+sorgo-forrageiro,Sorgo Forrageiro,sorgo,1a_safra,false
+sorgo-forrageiro-2a-safra,Sorgo Forrageiro 2ª Safra,sorgo,2a_safra,false
+sorgo-granifero,Sorgo Granífero,sorgo,1a_safra,false
+sorgo-granifero-2a-safra,Sorgo Granífero 2ª Safra,sorgo,2a_safra,false
+tangerina-implantacao,Tangerina Implantação,citros,perene,false
+tangerina-producao,Tangerina Produção,citros,perene,false
+tomate-industrial,Tomate Industrial,tomate,olericola,false
+toranja-implantacao,Toranja Implantação,citros,perene,false
+toranja-producao,Toranja Produção,citros,perene,false
+trigo,Trigo,trigo,inverno,false
+trigo-duplo-proposito,Trigo - Duplo Propósito,trigo,inverno,false
+triticale,Triticale,triticale,sem_safra,false
+uva-industrial,Uva Industrial,uva,perene,false
+uva-industrial-2a-safra,Uva Industrial 2ª Safra,uva,perene,false
+uva-mesa,Uva Mesa,uva,perene,false
+uva-mesa-2a-safra,Uva Mesa 2ª Safra,uva,perene,false

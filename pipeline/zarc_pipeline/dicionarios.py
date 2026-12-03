@@ -5,6 +5,8 @@
 - `decendios.csv`   — os 36 decêndios do ano (fixo).
 - `codigos_observados.csv` — todos os valores de código vistos nas tábuas (para conferir
   que `codigos.csv`, curado à mão, cobre tudo).
+- `culturas_observadas.csv` — cada combinação safra + Cod_Cultura + Nome_cultura vista nas tábuas
+  (para conferir que `cultura_safra.csv`, curado à mão, cobre tudo — issue #14).
 
 Uso:
     python -m zarc_pipeline.dicionarios --saida ../dados/curados --tabuas DIR_COM_CSVS
@@ -110,16 +112,25 @@ def municipios_ibge() -> list[dict]:
     return linhas
 
 
+def safra_da_linha(linha: dict) -> str:
+    """`2025-2026` nas tábuas anuais; `perene`, `olericola` ou `sem-safra` no arquivo de perenes."""
+    ini, fim = (linha.get("SafraIni") or "").strip(), (linha.get("SafraFin") or "").strip()
+    if ini:
+        return f"{ini}-{fim}"
+    return normalizar(fim).replace(" ", "-")
+
+
 def ler_tabua(caminho: Path):
     with caminho.open(encoding="utf-8-sig", newline="") as f:
         yield from csv.DictReader(f, delimiter=";")
 
 
 def varrer_tabuas(arquivos: list[Path], nomes_ibge: dict[str, str]):
-    """Devolve (grafias divergentes, códigos observados, geocódigos desconhecidos)."""
+    """Devolve (grafias divergentes, códigos observados, geocódigos desconhecidos, culturas observadas)."""
     grafias: dict[tuple[str, str], set[str]] = defaultdict(set)
     codigos: dict[tuple[str, str], dict] = {}
     desconhecidos: dict[str, set[str]] = defaultdict(set)
+    culturas: dict[tuple[str, str, str], dict] = {}
 
     for arq in arquivos:
         tabua = arq.stem.removeprefix("tabua-")
@@ -135,6 +146,13 @@ def varrer_tabuas(arquivos: list[Path], nomes_ibge: dict[str, str]):
                     desconhecidos[geo].add(tabua)
                 elif nome and nome != oficial:
                     grafias[(geo, nome)].add(tabua)
+            chave_c = (safra_da_linha(linha), (linha.get("Cod_Cultura") or "").strip(), linha.get("Nome_cultura") or "")
+            cult = culturas.setdefault(chave_c, {"linhas": 0, "manejos": set(), "climas": set()})
+            cult["linhas"] += 1
+            if m := (linha.get("Nome_Outros_Manejos") or "").strip():
+                cult["manejos"].add(m)
+            if c := (linha.get("Nome_Clima") or "").strip():
+                cult["climas"].add(c)
             for dim, (col_cod, col_nome) in DIMENSOES.items():
                 cod = (linha.get(col_cod) or "").strip()
                 chave = (dim, cod)
@@ -143,7 +161,7 @@ def varrer_tabuas(arquivos: list[Path], nomes_ibge: dict[str, str]):
                 item["tabuas"].add(tabua)
                 if col_nome and (n := (linha.get(col_nome) or "").strip()):
                     item["nomes"].add(n)
-    return grafias, codigos, desconhecidos
+    return grafias, codigos, desconhecidos, culturas
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -166,7 +184,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     nomes = {m["ibge"]: m["nome"] for m in muns if m["tipo"] == "municipio"}
-    grafias, codigos, desconhecidos = varrer_tabuas(arquivos, nomes)
+    grafias, codigos, desconhecidos, culturas = varrer_tabuas(arquivos, nomes)
 
     linhas_g = [
         {
@@ -199,6 +217,20 @@ def main(argv: list[str] | None = None) -> int:
     escrever_csv(
         a.saida / "codigos_observados.csv", ["dimensao", "codigo", "nomes_na_fonte", "linhas", "tabuas"], linhas_c
     )
+
+    linhas_cult = [
+        {
+            "safra": safra,
+            "cod_cultura": cod,
+            "nome_cultura_original": nome,
+            "linhas": item["linhas"],
+            "manejos_na_fonte": " | ".join(sorted(item["manejos"])),
+            "climas_na_fonte": " | ".join(sorted(item["climas"])),
+        }
+        for (safra, cod, nome), item in sorted(culturas.items())
+    ]
+    escrever_csv(a.saida / "culturas_observadas.csv", list(linhas_cult[0].keys()), linhas_cult)
+    print(f"culturas observadas: {len(linhas_cult)} combinações safra + código + nome")
 
     nao_mapeados = {g: t for g, t in desconhecidos.items() if g not in AREAS_NAO_MUNICIPAIS}
     for geo, tabuas in sorted(nao_mapeados.items()):

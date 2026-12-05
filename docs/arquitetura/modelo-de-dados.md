@@ -425,34 +425,43 @@ Número de fatias: no máximo cerca de 5.571 municípios × 11 safras ≈ 61 mil
 ```json
 {
   "v": 1,
-  "versao": "2025-2026@2026-11-27.9c0d11aa",
-  "ibge": 4113700,
+  "versao": "2026-2027@2026-11-27.80ceb726",
+  "ibge": 4113700, "uf": "PR", "municipio": "Londrina",
   "culturas": {
-    "soja": {
-      "nome_original": "Soja",
-      "cod_cultura": "12016720000011",
+    "milho-1a-safra": {
+      "nome_original": "Milho 1ª Safra",
+      "cod_cultura": "12015080000011",
       "linhas": [
-        {"c": 21, "s": 13, "m": 1, "nm": 2, "cl": 0, "p": "spa-2025-205", "r": "000000000000000000000000002222234000"}
+        {"c": 20, "s": 13, "m": 1, "nm": null, "cl": 0, "p": "2026-230", "r": "000000000000000000000434444433222222"}
       ]
     }
   },
-  "portarias": {"spa-2025-205": {"original": "Port.205_de_30-06-2025", "numero": 205, "data_tabua": "2025-06-30"}}
+  "portarias": {"2026-230": {"original": "Port.230_de_10-07-2026", "numero": 230, "data_tabua": "2026-07-10"}}
 }
 ```
 
-Chaves curtas porque o Worker tem 10 ms de CPU: ler 10–20 KB de JSON cabe com folga. A resposta pública da API usa os nomes longos (seção 8 do `plano.md`). (Valores ilustrativos.)
+- Chaves das linhas: `c` ciclo, `s` solo, `m` manejo, `nm` nível de manejo, `cl` clima (códigos da tábua; rótulos nos dicionários), `p` portaria (`portaria_id`, ou o texto original quando não segue o padrão), `r` riscos (§3.1). Opcionais: `pt` produtividade (texto, só quando a fonte preenche) e `d` tipo de duplicata (§3.1, só quando a chave se repete).
+- Só as culturas com `na_api = true` em `dados/curados/culturas.csv` (soja e os 4 milhos). `uf` e `municipio` vêm do IBGE (`municipios.csv`).
+- As linhas seguem ordem fixa: a mesma versão gera sempre os mesmos bytes.
+- `_indice.json` do prefixo: `{"v", "versao", "culturas": {cultura_id: linhas}, "municipios": [ibge...], "linhas"}`. É gravado **por último**; prefixo sem ele está incompleto e não vale.
+- Medido na coleta de 2026-11-27: 58 mil fatias, 236 MB, mediana 3,4 KB e maior 14,6 KB (até 132 linhas por município e safra).
+
+Chaves curtas porque o Worker tem 10 ms de CPU: ler 10–20 KB de JSON cabe com folga. A resposta pública da API usa os nomes longos (seção 8 do `plano.md`).
 
 ### 7.3 `atual.json`
 
 ```json
 {
-  "gerado_em": "2026-11-30T09:40:02Z",
+  "formato": 1,
+  "gerado_em": "2026-12-05T18:19:39Z",
   "tabuas": {
-    "2025-2026": {"versao": "2025-2026@2026-11-27.9c0d11aa", "linhas": 1026973},
-    "2026-2027": {"versao": "2026-2027@2026-11-27.3f9a1c2e", "linhas": 1189856}
+    "2026-2027": {"versao": "2026-2027@2026-11-27.80ceb726", "linhas": 362503, "municipios": 5358,
+                  "culturas": {"milho-1a-safra": 81717, "soja": 139791, "...": 0}}
   }
 }
 ```
+
+`linhas` conta só as culturas da API (as fatias), não a tábua inteira. Ordem de gravação no R2: fatias → `_indice.json` → `versoes.json` e `status.json` → `atual.json`. Limpeza depois da troca: por tábua ficam as 3 versões mais recentes do `versoes.json` (a atual nunca sai). (Exemplo da coleta de 2026-11-27, com as culturas resumidas.)
 
 ---
 

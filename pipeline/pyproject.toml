@@ -5,6 +5,7 @@ description = "Coleta e normalização da tábua de risco do ZARC"
 requires-python = ">=3.14"
 license = "MIT"
 dependencies = [
+    "boto3>=1.40",
     "duckdb>=2.0.1",
 ]
 

@@ -131,3 +131,27 @@ def test_main_local(tmp_path):
     args = ["--versoes", str(rel / "versoes.json"), "--anteriores", str(rel), "--curados", str(CURADOS)]
     assert fatias.main([*args, "--local", str(r2)]) == 0
     assert ler(r2, "atual.json")["gerado_em"].endswith("Z")
+
+
+ID = "0123456789abcdef0123456789abcdef"
+
+
+@pytest.mark.parametrize(
+    "texto, esperado",
+    [
+        (ID, ID),
+        (f" {ID.upper()}\n", ID),
+        (f"https://{ID}.r2.cloudflarestorage.com", ID),
+        (f"https://{ID}.r2.cloudflarestorage.com/zarc-brasil", ID),
+        (f"https://{ID}.eu.r2.cloudflarestorage.com", f"{ID}.eu"),
+    ],
+)
+def test_conta_r2_aceita_id_ou_endpoint(texto, esperado):
+    assert fatias.conta_r2(texto) == esperado
+
+
+@pytest.mark.parametrize("texto", ["", "abc", "x" * 32, ID + "00"])
+def test_conta_r2_invalida_nao_mostra_o_valor(texto):
+    with pytest.raises(SystemExit) as e:
+        fatias.conta_r2(texto)
+    assert "R2_ACCOUNT_ID inválido" in str(e.value) and (not texto or texto not in str(e.value))

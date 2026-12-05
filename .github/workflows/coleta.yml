@@ -3,7 +3,8 @@ name: coleta
 # Coleta manual da tábua de risco (issue #12), normalização para Parquet (issue #15) e
 # Release de dados `dados-AAAA-MM-DD` (issue #16). O Release só nasce quando o sha256 de
 # alguma tábua muda em relação ao `versoes.json` do último Release de dados.
-# O agendamento entra com a publicação no R2 (issue #18).
+# Com publicar ligado, também sobe as fatias da API no R2 (issue #18). O agendamento semanal
+# entra quando o Juan aprovar a publicação automática.
 on:
   workflow_dispatch:
     inputs:
@@ -94,6 +95,30 @@ jobs:
           } > "$RUNNER_TEMP/notas.md"
           gh release create "$TAG" ./* --repo "$GITHUB_REPOSITORY" --title "Dados $TAG" \
             --notes-file "$RUNNER_TEMP/notas.md" --latest=false
+      - name: Publicar fatias no R2
+        # Depois do Release: as fatias de cada versão atual sobem num prefixo novo e o atual.json
+        # só muda no fim (issue #18). Sem Release novo, usa o versoes.json do último Release, o que
+        # também completa um envio que tenha caído antes.
+        if: inputs.publicar
+        working-directory: pipeline
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          if [ -z "$R2_ACCOUNT_ID" ]; then
+            echo "::warning::Segredos do R2 não configurados; fatias não publicadas."
+            exit 0
+          fi
+          versoes="$RUNNER_TEMP/release/versoes.json"
+          [ -f "$versoes" ] || versoes="$RUNNER_TEMP/anterior/versoes.json"
+          if [ ! -f "$versoes" ]; then
+            echo "::warning::Nenhum Release de dados ainda; nada para publicar no R2."
+            exit 0
+          fi
+          uv run python -m zarc_pipeline.fatias --r2 --versoes "$versoes" \
+            --parquet "$RUNNER_TEMP/parquet" --anteriores "$RUNNER_TEMP/release"
       - name: Guardar arquivos do Release (conferência)
         if: always() && !inputs.publicar
         uses: actions/upload-artifact@v7

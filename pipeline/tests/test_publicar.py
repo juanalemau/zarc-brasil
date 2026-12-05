@@ -84,11 +84,13 @@ def preparar(tmp_path: Path, linhas: list[dict]) -> dict[str, Path]:
     return d
 
 
-def rodar_publicar(d, tag, anterior=None):
+def rodar_publicar(d, tag, anterior=None, anteriores=None):
     args = ["--estado", str(d["estado"]), "--tabuas", str(d["dl"]), "--parquet", str(d["parquet"])]
     args += ["--saida", str(d["release"] / tag), "--release", tag, "--repo", "dono/zarc", "--curados", str(CURADOS)]
     if anterior:
         args += ["--versoes-anterior", str(anterior)]
+    if anteriores:
+        args += ["--anteriores", str(anteriores)]
     return publicar.main(args), d["release"] / tag
 
 
@@ -99,7 +101,7 @@ def test_ciclo_de_publicacao(tmp_path):
     nomes = {f.name for f in rel1.iterdir()}
     assert nomes == {
         "zarc-2025-2026.parquet", "zarc-2025-2026.ndjson.gz", "fonte-original-2025-2026.csv.zst",
-        "versoes.json", "dicionarios.zip", "LICENSE-DADOS.md", "SHA256SUMS",
+        "zarc-historico-2025-2026.parquet", "versoes.json", "dicionarios.zip", "LICENSE-DADOS.md", "SHA256SUMS",
     }  # fmt: skip
 
     # SHA256SUMS confere com cada arquivo
@@ -135,9 +137,17 @@ def test_ciclo_de_publicacao(tmp_path):
 
     # tábua mudou: versão nova, a anterior vira `substituida` e continua no catálogo
     d = preparar(tmp_path, [linha(), linha(Cod_Ciclo="20", dec1="30")])
-    codigo, rel3 = rodar_publicar(d, "dados-2026-12-17", rel1 / "versoes.json")
+    codigo, rel3 = rodar_publicar(d, "dados-2026-12-17", rel1 / "versoes.json", anteriores=rel1)
     assert codigo == 0
     t = json.loads((rel3 / "versoes.json").read_text(encoding="utf-8"))["tabuas"]["2025-2026"]
+    nova = t["versoes"][1]
+    assert {k: nova["resumo_diff"][k] for k in ("novas", "removidas", "alteradas")} == {
+        "novas": 0, "removidas": 0, "alteradas": 1,
+    }  # fmt: skip
+    assert nova["historico"] == {"linhas_validas": 2, "linhas_encerradas": 1}
+    assert (rel3 / publicar.nome_diferencas(nova["versao_id"])).exists()
+    assert nova["arquivos"]["diferencas"].endswith(publicar.nome_diferencas(nova["versao_id"]))
+    assert "@" not in publicar.nome_diferencas(nova["versao_id"])
     assert [v["status"] for v in t["versoes"]] == ["substituida", "publicada"]
     assert t["versoes"][1]["versao_anterior_id"] == t["versoes"][0]["versao_id"]
     assert t["versoes"][0]["arquivos"]["parquet"].endswith("dados-2026-12-03/zarc-2025-2026.parquet")

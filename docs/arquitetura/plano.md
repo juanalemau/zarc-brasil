@@ -436,8 +436,8 @@ Exemplo de conversa: "posso plantar soja em Londrina dia 15/10?" → `buscar_mun
 |---|---|---|---|
 | `zarc-{safra}.parquet` | Tábua normalizada da safra, **todas as culturas**, versão atual (cada Release leva só as tábuas que mudaram; a versão atual de cada uma está em `versoes.json`) | Parquet zstd (cerca de 1–15 MB) | Release `dados-AAAA-MM-DD` + atalho estável `/v1/downloads/{safra}.parquet` (redireciona) |
 | `zarc-{safra}.ndjson.gz` | O mesmo em JSON Lines (uma linha por registro, decêndios como lista) | NDJSON gzip | Release |
-| `zarc-historico.parquet` | Todas as versões em formato "válido de/até" (ver modelo) | Parquet | Release |
-| `zarc-diferencas-{versao}.parquet` | Diferenças linha a linha de uma versão | Parquet | Release |
+| `zarc-historico-{tabua}.parquet` | Todas as versões da tábua em formato "válido de/até" (ver modelo §3.5) | Parquet | Release (com cada versão nova da tábua) |
+| `zarc-diferencas-{versao}.parquet` | Diferenças por chave natural de uma versão para a anterior (ver modelo §4.1) | Parquet | Release |
 | `dicionarios.zip` | Culturas, códigos, municípios, decêndios (CSV + JSON) | ZIP | Release |
 | `regras-{safra}.json` | Regras publicadas | JSON | Release + API |
 | `fonte-original-{tabua}.csv.zst` | O CSV **exatamente como baixado**, para auditoria (Release não aceita pastas) | zstd | Release (só quando o hash muda) |

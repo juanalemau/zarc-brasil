@@ -77,8 +77,10 @@ jobs:
             --parquet "$RUNNER_TEMP/parquet" --saida "$RUNNER_TEMP/release" --release "$tag" \
             --repo "$GITHUB_REPOSITORY" --commit "$GITHUB_SHA" "${args[@]}" || status=$?
           echo "bloqueio=$status" >> "$GITHUB_OUTPUT"
+          if [ -f "$RUNNER_TEMP/release/versoes.json" ]; then echo "versoes=sim" >> "$GITHUB_OUTPUT"; fi
       - name: Criar o Release
-        if: inputs.publicar && hashFiles(format('{0}/release/versoes.json', runner.temp)) != ''
+        # hashFiles só enxerga a pasta do repositório; por isso a saída "versoes" do passo anterior
+        if: inputs.publicar && steps.montar.outputs.versoes == 'sim'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.montar.outputs.tag }}

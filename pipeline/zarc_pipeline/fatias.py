@@ -24,6 +24,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import sys
 import tempfile
 from collections.abc import Iterable
@@ -79,6 +80,20 @@ class PastaLocal:
         return len(arqs)
 
 
+def conta_r2(texto: str) -> str:
+    """Account ID do R2. Aceita também o endpoint inteiro (`https://<id>.r2.cloudflarestorage.com`), que é o que
+    a tela do token mostra; com jurisdição (`<id>.eu`) também vale. Erro claro em vez do "handshake failure" do
+    TLS que a Cloudflare devolve para um ID que não existe. Nunca mostra o valor (é segredo)."""
+    t = texto.strip().lower().removeprefix("https://").removeprefix("http://").split("/", 1)[0]
+    t = t.removesuffix(".r2.cloudflarestorage.com")
+    if not re.fullmatch(r"[0-9a-f]{32}(\.(eu|fedramp))?", t):
+        raise SystemExit(
+            f"R2_ACCOUNT_ID inválido ({len(texto.strip())} caracteres): deve ser o Account ID da Cloudflare, "
+            "32 caracteres 0-9/a-f (aparece no endpoint https://<ACCOUNT_ID>.r2.cloudflarestorage.com)"
+        )
+    return t
+
+
 class R2:
     """Bucket do Cloudflare R2 pela API S3. O token deve ter escrita só neste bucket."""
 
@@ -104,15 +119,13 @@ class R2:
 
     @classmethod
     def do_ambiente(cls) -> R2:
-        faltando = [
-            v
-            for v in ("R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET")
-            if not os.environ.get(v)
-        ]
+        nomes = ("R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET")
+        faltando = [v for v in nomes if not os.environ.get(v, "").strip()]
         if faltando:
             raise SystemExit(f"faltam variáveis de ambiente: {', '.join(faltando)}")
-        e = os.environ
-        return cls(e["R2_ACCOUNT_ID"], e["R2_ACCESS_KEY_ID"], e["R2_SECRET_ACCESS_KEY"], e["R2_BUCKET"])
+        e = {v: os.environ[v].strip() for v in nomes}
+        conta = conta_r2(e["R2_ACCOUNT_ID"])
+        return cls(conta, e["R2_ACCESS_KEY_ID"], e["R2_SECRET_ACCESS_KEY"], e["R2_BUCKET"])
 
     def existe(self, chave: str) -> bool:
         return self.ler(chave) is not None

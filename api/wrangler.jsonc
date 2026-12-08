@@ -1,0 +1,11 @@
+// Worker da API. Deploy: workflow `api` (segredos CLOUDFLARE_API_TOKEN e CLOUDFLARE_ACCOUNT_ID).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zarc-brasil",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // só leitura na prática: o Worker nunca grava no bucket (quem grava é o pipeline)
+  "r2_buckets": [{ "binding": "DADOS", "bucket_name": "zarc-brasil" }]
+}

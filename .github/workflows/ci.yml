@@ -75,3 +75,29 @@ jobs:
       - name: testes
         working-directory: pipeline
         run: uv run --group dev pytest -q
+
+  api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - name: dicionários embutidos em dia com dados/curados
+        run: |
+          npm run gerar
+          git diff --exit-code src/gerado || { echo "::error::Rode 'npm run gerar' em api/ e faça commit"; exit 1; }
+      - name: tipos
+        run: npm run tipos
+      - name: testes
+        run: npm test
+      - name: pacote do Worker
+        run: npx wrangler deploy --dry-run --outdir dist

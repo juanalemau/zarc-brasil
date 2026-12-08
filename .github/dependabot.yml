@@ -8,3 +8,11 @@ updates:
       ci-dependencies:
         patterns:
           - "*"
+  - package-ecosystem: "npm"
+    directory: "/api"
+    schedule:
+      interval: "monthly"
+    groups:
+      api-dependencies:
+        patterns:
+          - "*"

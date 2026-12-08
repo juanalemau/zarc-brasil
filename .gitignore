@@ -11,3 +11,5 @@ graphify-out/
 .claude/skills/ecc
 .claude/skills/find-skills
 .claude/rules/ecc
+api/dist/
+api/.wrangler/

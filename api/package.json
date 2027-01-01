@@ -15,16 +15,16 @@
     "node": ">=24"
   },
   "dependencies": {
-    "@hono/zod-openapi": "^1.6.4",
-    "@scalar/hono-api-reference": "^0.12.30",
-    "hono": "^4.13.24",
+    "@hono/zod-openapi": "^1.7.3",
+    "@scalar/hono-api-reference": "^0.12.34",
+    "hono": "^5.0.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261207.1",
-    "@types/node": "^24.19.4",
-    "typescript": "^5.9.3",
-    "vitest": "^4.1.12",
-    "wrangler": "^4.171.1"
+    "@cloudflare/workers-types": "^5.20261225.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }
